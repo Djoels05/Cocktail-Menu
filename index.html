@@ -1011,14 +1011,28 @@ function renderFlavorFilters(){
   updateFlavorToggleLabel();
 }
 
+function normalizeSearchText(value){
+  return String(value || '')
+    .toLocaleLowerCase('nl')
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '');
+}
+
 function render(){
   const grid = document.getElementById('grid');
-  const q = document.getElementById('search').value.trim().toLowerCase();
+  const q = normalizeSearchText(document.getElementById('search').value);
   let list = cocktails.filter(c=>{
     const matchCat = activeFilters.size===0 || Array.from(activeFilters).every(cat=>(c.categories||[c.category]).includes(cat));
     const matchFlavor = activeFlavors.size===0 || Array.from(activeFlavors).every(fl=>(c.flavors||[]).includes(fl));
-    const matchQ = !q || c.name.toLowerCase().includes(q) ||
-      (c.specs||[]).some(s=>s.i.toLowerCase().includes(q));
+    const searchableText = [
+      c.name,
+      c.category,
+      c.desc,
+      c.meta,
+      ...(c.specs || []).map(s => s.i),
+      ...(c.flavors || [])
+    ].map(normalizeSearchText).join(' ');
+    const matchQ = !q || searchableText.includes(q);
     return matchCat && matchFlavor && matchQ;
   });
   grid.innerHTML = '';
@@ -1256,6 +1270,9 @@ function renderPhotos(){
     photoGrid.appendChild(item);
   });
 }
+
+// Zoekresultaten meteen bijwerken terwijl je typt.
+document.getElementById('search').addEventListener('input', render);
 
 loadData();
 renderDrankkast();
