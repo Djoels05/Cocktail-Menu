@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+Wijzig index.html op de main branch<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
@@ -731,7 +731,7 @@
 let cocktails = [];
 let activeFilters = new Set();
 let activeFlavors = new Set();
-const FLAVORS = ["Alle","zoet","zuur","bitter","fruitig","sterk","fris","romig","zacht"];
+const FLAVORS = ["Alle","zoet","zuur","bitter","fruitig","sterk","fris"];
 
 const SEED = [
   {name:"Gin Tonic", category:"Gin", desc:"Fris, kruidig en verfrissend — de klassieker die nooit teleurstelt.",
@@ -753,7 +753,7 @@ const SEED = [
     specs:[{i:"Bourbon/rye",a:"60 ml"},{i:"Suikerklontje",a:"1"},{i:"Angostura bitter",a:"2 dashes"},{i:"Water",a:"scheutje"}], meta:"Tumbler, sinaasappelschil", image:"", flavors:["sterk","zoet","bitter"], color:"#a9601f"},
   
   {name:"Whiskey Sour", category:"Whiskey", desc:"Zuur, zoet en romig — met of zonder eiwit.",
-    specs:[{i:"Bourbon",a:"50 ml"},{i:"Citroensap",a:"25 ml"},{i:"Suikersiroop",a:"20 ml"},{i:"Eiwit",a:"1 (optioneel)"}], meta:"Tumbler", image:"", flavors:["zuur","zoet","romig"], color:"#dba43e"},
+    specs:[{i:"Bourbon",a:"50 ml"},{i:"Citroensap",a:"25 ml"},{i:"Suikersiroop",a:"20 ml"},{i:"Eiwit",a:"1 (optioneel)"}], meta:"Tumbler", image:"", flavors:["zuur","zoet"], color:"#dba43e"},
   
   {name:"New York Sour", category:"Whiskey", desc:"Whiskey Sour met rode wijn",
     specs:[{i:"Bourbon",a:"50 ml"},{i:"Citroensap",a:"25 ml"},{i:"Suikersiroop",a:"20 ml"},{i:"Eiwit",a:"1 (optioneel)"}, {i:"Rode wijn",a:"22.5 ml"}], meta:"Tumbler", image:"", flavors:["zuur","zoet","sterk"], color:"#8a3a3a"},
@@ -771,7 +771,7 @@ const SEED = [
     specs:[{i:"Vodka",a:"40 ml"},{i:"Triple sec",a:"15 ml"},{i:"Cranberrysap",a:"30 ml"},{i:"Limoensap",a:"15 ml"}], meta:"Coupeglas, sinaasappelzeste", image:"", flavors:["fruitig","zuur","zoet"], color:"#e0507a", favorite:"Els' favoriet"},
   
   {name:"Espresso Martini", category:"Vodka", desc:"Zoet, sterk en klaarwakker — dessert en borrel ineen.",
-    specs:[{i:"Vodka",a:"30 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Verse espresso",a:"30 ml"}], meta:"Martini glass, 3 koffiebonen", image:"", flavors:["zoet","sterk","romig"], color:"#3b2314"},
+    specs:[{i:"Vodka",a:"30 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Verse espresso",a:"30 ml"}], meta:"Martini glass, 3 koffiebonen", image:"", flavors:["zoet","sterk"], color:"#3b2314"},
   
   {name:"Aperol Spritz", category:"Bubbels", desc:"Licht, bitterzoet en oneindig terrasvriendelijk.",
     specs:[{i:"Aperol",a:"60 ml"},{i:"Prosecco",a:"90 ml"},{i:"Soda",a:"scheutje"}], meta:"Wijnglas, sinaasappelschijf", image:"", flavors:["bitter","fris","fruitig"], color:"#f28c28"},
