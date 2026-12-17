@@ -1200,14 +1200,11 @@ function verstuurBestelling(){
 
   if(btn){ btn.disabled = true; btn.classList.add('ordered'); btn.textContent = '✓'; }
 
-  fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
+  // Titel, prioriteit en tags gaan in de URL in plaats van in headers: zo is dit een
+  // "simpel" verzoek en vraagt de browser vooraf geen toestemming (CORS-preflight).
+  fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?title=${encodeURIComponent('Cocktail besteld')}&priority=high&tags=cocktail`, {
     method: 'POST',
-    body: `${naam} — voor ${besteller}`,
-    headers: {
-      'Title': 'Cocktail besteld',
-      'Priority': 'high',
-      'Tags': 'cocktail'
-    }
+    body: `${naam} — voor ${besteller}`
   })
   .then(async (res) => {
     if(!res.ok){
@@ -1224,7 +1221,10 @@ function verstuurBestelling(){
   })
   .catch((err) => {
     console.error('Bestelling mislukt:', err);
-    alert('Bestelling versturen mislukt:\n' + err.message);
+    const netwerkfout = err instanceof TypeError;
+    alert('Bestelling versturen mislukt:\n' + (netwerkfout
+      ? 'ntfy.sh gaf geen antwoord (' + err.message + '). Probeer het zo nog eens.'
+      : err.message));
     if(btn){ btn.disabled = false; btn.classList.remove('ordered'); btn.textContent = '+'; }
   });
 }
