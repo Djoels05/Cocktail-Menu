@@ -537,6 +537,27 @@
     line-height:1;
   }
 
+  .original-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-size:0.72rem;
+    letter-spacing:0.3px;
+    font-weight:700;
+    color:#b3261e;
+    background:rgba(179,38,30,0.10);
+    border:1px solid rgba(179,38,30,0.45);
+    border-radius:20px;
+    padding:3px 10px 3px 8px;
+    margin:0 6px 8px 0;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    width:fit-content;
+  }
+  .original-badge .mark{
+    font-size:0.85rem;
+    line-height:1;
+  }
+
   .flavor-tags{
     display:flex;
     flex-wrap:wrap;
@@ -916,7 +937,7 @@ const SEED = [
 
   {name:"Brave Bull", category:"Tequila", desc:"Een Mexicaanse Black Russian", specs:[{i:"Tequila",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["sterk"], color:"#401a03"},
 
-  {name:"The Vatican", category:"Gin", desc:"", specs:[{i:"Gin",a:"30 ml"},{i:"Maraschino",a:"15 ml"},{i:"Bénédictine",a:"7.5 ml"},{i:"Gele Chartreuse",a:"20 ml"},{i:"Citroensap",a:"20 ml"},{i:"Eiwit",a:"1"},{i:"Wijwater",a:"1 druppel"}], meta:"Martini glass", image:"", flavors:["zoet","zuur"], color:"#d5ed78"},
+  {name:"The Vatican", category:"Gin", desc:"", specs:[{i:"Gin",a:"30 ml"},{i:"Maraschino",a:"15 ml"},{i:"Bénédictine",a:"7.5 ml"},{i:"Gele Chartreuse",a:"20 ml"},{i:"Citroensap",a:"20 ml"},{i:"Eiwit",a:"1"},{i:"Wijwater",a:"1 druppel"}], meta:"Martini glass", image:"", flavors:["zoet","zuur"], color:"#d5ed78", original:true},
 ];
 
 const CATS = ["Alle","Brandy","Amari","Vermouth","Gin","Rum","Whiskey","Tequila","Vodka","Triple Sec","Likeuren","Tiki","Bubbels","Overige","Mocktail"];
@@ -1119,6 +1140,7 @@ function render(){
           <div class="glass-icon">${glassIconSVG(c.glass, c.color||'#cccccc')}</div>
         </div>
         ${c.desc ? `<div class="card-desc">${escapeHtml(c.desc)}</div>` : ''}
+        ${c.original ? `<div class="original-badge"><span class="mark">✦</span>Original Creation</div>` : ''}
         ${c.favorite ? `<div class="favorite-badge"><span class="star">★</span>${escapeHtml(c.favorite)}</div>` : ''}
         ${(c.flavors&&c.flavors.length) ? `<div class="flavor-tags">${c.flavors.map(f=>`<span class="flavor-badge">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
         <div class="specs">
