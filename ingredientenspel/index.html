@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ingrediëntenspel</title>
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  :root{
+    --green-deep:#16241F;
+    --green-mid:#1F332C;
+    --parchment:#EFE7D2;
+    --brass:#B8934A;
+    --brass-bright:#D4AF6A;
+    --burgundy:#7A2E2E;
+    --ink:#1A1410;
+    --line:rgba(184,147,74,0.35);
+    --ok:#2f7d4f;
+    --bad:#b3261e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--green-deep);
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(184,147,74,0.08), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(122,46,46,0.10), transparent 45%);
+    background-attachment:fixed;
+    color:var(--parchment);
+    font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    min-height:100vh;
+  }
+  .wrap{max-width:520px; margin:0 auto; padding:28px 18px 60px;}
+
+  header{text-align:center; margin-bottom:22px;}
+  header h1{font-family:'Fraunces', serif; font-size:1.7rem; margin:0 0 4px;}
+  header .sub{font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--brass-bright);}
+  .stats{
+    display:flex; justify-content:center; gap:22px; margin-top:14px;
+    font-size:0.78rem; color:var(--brass-bright); letter-spacing:0.5px;
+  }
+  .stats b{color:var(--parchment); font-weight:600;}
+
+  /* ---------- Kaartje ---------- */
+  .card{
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:4px;
+    background:repeating-linear-gradient(90deg, var(--brass) 0 8px, transparent 8px 14px);
+  }
+  .card-body{padding:20px 18px 16px;}
+  .card-tag{
+    display:inline-block; font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--burgundy); font-weight:600; margin-bottom:6px;
+  }
+  .card h2{font-family:'Fraunces', serif; font-size:1.5rem; margin:0 0 10px; font-weight:700;}
+  .flavor-tags{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;}
+  .flavor-badge{
+    font-size:0.66rem; letter-spacing:0.5px; text-transform:uppercase;
+    padding:3px 8px; border-radius:20px;
+    background:rgba(122,46,46,0.08); border:1px solid rgba(122,46,46,0.25);
+    color:var(--burgundy); font-family:ui-sans-serif, system-ui, sans-serif; font-weight:600;
+  }
+  .specs{border-top:1px dashed rgba(26,20,16,0.3); padding-top:12px;}
+  .row{
+    display:grid; grid-template-columns:1fr 110px; gap:10px;
+    align-items:center; padding:5px 0; font-size:0.92rem;
+  }
+  .row .fixed{padding:6px 0;}
+  .row .amt-cell{text-align:right;}
+  .row .fixed.amt{color:var(--burgundy); font-weight:600;}
+  .meta-line{
+    margin-top:12px; font-size:0.78rem; font-style:italic;
+    color:rgba(26,20,16,0.6); font-family:ui-sans-serif, system-ui, sans-serif;
+  }
+
+  input.answer{
+    width:100%; font:inherit; font-size:0.9rem; color:var(--ink);
+    background:#fffaf0; border:1.5px solid rgba(26,20,16,0.35); border-radius:3px;
+    padding:7px 8px; outline:none;
+  }
+  input.answer.amt{text-align:right;}
+  input.answer:focus{border-color:var(--brass); box-shadow:0 0 0 2px rgba(184,147,74,0.35);}
+  input.answer.ok{border-color:var(--ok); background:#e6f3ea;}
+  input.answer.bad{border-color:var(--bad); background:#fbe9e7;}
+  input.answer.revealed{border-color:var(--brass); background:#f3e3b8; color:var(--ink); font-weight:600;}
+  input.answer:read-only{cursor:default;}
+
+  /* ---------- Knoppen en melding ---------- */
+  .actions{display:flex; gap:10px; margin-top:18px;}
+  .btn{
+    flex:1; font:inherit; font-size:0.85rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600;
+    padding:14px 12px; border-radius:3px; border:1px solid var(--brass); cursor:pointer;
+    transition:background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn-primary{background:var(--brass); color:var(--green-deep);}
+  .btn-primary:hover{background:var(--brass-bright); border-color:var(--brass-bright);}
+  .btn-ghost{background:transparent; color:var(--parchment);}
+  .btn-ghost:hover{border-color:var(--brass-bright); color:var(--brass-bright);}
+  .btn[hidden]{display:none;}
+  .message{
+    min-height:1.6em; margin-top:16px; text-align:center;
+    font-size:0.88rem; line-height:1.5;
+  }
+  .message.ok{color:#8fd3a8;}
+  .message.bad{color:#f0a39b;}
+  .message.info{color:var(--brass-bright);}
+
+  @media (max-width:380px){
+    .row{grid-template-columns:1fr 92px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ingrediëntenspel</h1>
+    <div class="sub">Vul aan wat ontbreekt</div>
+    <div class="stats">
+      <span>Gespeeld: <b id="statPlayed">0</b></span>
+      <span>Meteen juist: <b id="statFirst">0</b></span>
+    </div>
+  </header>
+
+  <main id="game" aria-live="polite">
+    <div class="message info" id="loading">Menu laden…</div>
+  </main>
+</div>
+
+<script>
+/* ---------- Instellingen ---------- */
+// De cocktails worden rechtstreeks uit het menu op de hoofdsite gelezen,
+// zodat dit spel altijd meegroeit met het menu.
+const MENU_URL = '../index.html';
+
+/* ---------- Hulpfuncties ---------- */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function randInt(min,max){ return min+Math.floor(Math.random()*(max-min+1)); }
+
+// Naam: hoofdletters, accenten, spaties en leestekens maken niet uit.
+function normName(s){
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+function levenshtein(a,b){
+  const dp = Array.from({length:a.length+1}, (_,i)=>[i]);
+  for(let j=1;j<=b.length;j++) dp[0][j]=j;
+  for(let i=1;i<=a.length;i++){
+    for(let j=1;j<=b.length;j++){
+      dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+  }
+  return dp[a.length][b.length];
+}
+function sameName(input, correct){
+  const a = normName(input), b = normName(correct);
+  if(!a) return false;
+  if(a===b) return true;
+  // Eén tikfout toegestaan bij langere namen.
+  return b.length >= 7 && levenshtein(a,b) <= 1;
+}
+// Hoeveelheid: "30ml", "30 ml", "30,0" en "7,5" worden herkend; bij "ml" mag de eenheid ontbreken.
+function normAmt(s){
+  return String(s).toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+}
+function sameAmt(input, correct){
+  const a = normAmt(input), b = normAmt(correct);
+  if(!a) return false;
+  if(a===b) return true;
+  const m = b.match(/^([\d.]+)ml$/);
+  return !!m && a===m[1];
+}
+
+/* ---------- Menu inlezen ---------- */
+async function loadCocktails(){
+  const res = await fetch(MENU_URL, {cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const text = await res.text();
+  const start = text.indexOf('const SEED = [');
+  if(start<0) throw new Error('Cocktaillijst niet gevonden in het menu');
+  const open = text.indexOf('[', start);
+  const end = text.indexOf('\n];', open);
+  if(end<0) throw new Error('Einde van de cocktaillijst niet gevonden');
+  const list = new Function('return ' + text.slice(open, end+2))();
+  return list.filter(c => c && c.name && Array.isArray(c.specs) && c.specs.length>0);
+}
+
+/* ---------- Spelstatus ---------- */
+let all = [];
+let deck = [];
+let current = null;      // {cocktail, rows:[{ing,amt,hideIng,hideAmt}]}
+let checks = 0;          // aantal keer gecheckt bij dit kaartje
+let usedReveal = false;
+let finished = false;
+let played = 0, firstTry = 0;
+
+function drawNext(){
+  if(deck.length===0){
+    const last = current ? current.cocktail : null;
+    deck = shuffle(all.slice());
+    // Zelfde cocktail niet twee keer na elkaar bij een nieuwe ronde.
+    if(last && deck.length>1 && deck[deck.length-1]===last){
+      [deck[0],deck[deck.length-1]]=[deck[deck.length-1],deck[0]];
+    }
+  }
+  return deck.pop();
+}
+
+function buildRound(){
+  const c = drawNext();
+  const rows = c.specs.map(s => ({ing:s.i, amt:s.a||'', hideIng:false, hideAmt:false}));
+  const n = rows.length;
+  const maxBlank = Math.max(1, Math.ceil(n/2));
+  const k = randInt(1, maxBlank);
+  const picked = shuffle(rows.map((_,i)=>i)).slice(0,k);
+  picked.forEach(i=>{
+    const r = rows[i];
+    if(!r.amt){ r.hideIng = true; return; }   // geen hoeveelheid op de kaart → enkel de naam bevragen
+    const roll = Math.random();
+    if(roll < 0.35){ r.hideIng = true; }
+    else if(roll < 0.70){ r.hideAmt = true; }
+    else { r.hideIng = true; r.hideAmt = true; }
+  });
+  current = {cocktail:c, rows};
+  checks = 0; usedReveal = false; finished = false;
+}
+
+/* ---------- Weergave ---------- */
+const game = document.getElementById('game');
+
+function render(){
+  const c = current.cocktail;
+  const cats = (c.categories || [c.category]).filter(Boolean).join(' · ');
+  const flavors = (c.flavors||[]).map(f=>`<span class="flavor-badge">${escapeHtml(f)}</span>`).join('');
+  const rowsHtml = current.rows.map((r,i)=>{
+    const ing = r.hideIng
+      ? `<input class="answer ing" data-i="${i}" data-kind="ing" type="text" placeholder="ingrediënt" aria-label="Ingrediënt ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">`
+      : `<div class="fixed">${escapeHtml(r.ing)}</div>`;
+    const amt = r.hideAmt
+      ? `<input class="answer amt" data-i="${i}" data-kind="amt" type="text" placeholder="hoeveelheid" aria-label="Hoeveelheid ${i+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">`
+      : `<div class="fixed amt">${escapeHtml(r.amt)}</div>`;
+    return `<div class="row"><div>${ing}</div><div class="amt-cell">${amt}</div></div>`;
+  }).join('');
+
+  game.innerHTML = `
+    <div class="card">
+      <div class="card-body">
+        <span class="card-tag">${escapeHtml(cats)}</span>
+        <h2>${escapeHtml(c.name)}</h2>
+        ${flavors ? `<div class="flavor-tags">${flavors}</div>` : ''}
+        <div class="specs">${rowsHtml}</div>
+        ${c.meta ? `<div class="meta-line">${escapeHtml(c.meta)}</div>` : ''}
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnCheck" type="button">Check</button>
+      <button class="btn btn-ghost" id="btnShow" type="button">Toon</button>
+      <button class="btn btn-primary" id="btnNext" type="button" hidden>Volgende</button>
+    </div>
+    <div class="message info" id="message">Vul de lege vakjes in en druk op Check.</div>
+  `;
+
+  document.getElementById('btnCheck').addEventListener('click', check);
+  document.getElementById('btnShow').addEventListener('click', reveal);
+  document.getElementById('btnNext').addEventListener('click', next);
+  game.querySelectorAll('input.answer').forEach(inp=>{
+    inp.addEventListener('input', ()=>{ inp.classList.remove('ok','bad'); });
+    inp.addEventListener('keydown', e=>{
+      if(e.key==='Enter'){ e.preventDefault(); check(); }
+    });
+  });
+  const first = game.querySelector('input.answer');
+  if(first) first.focus({preventScroll:true});
+  updateStats();
+}
+
+function setMessage(text, kind){
+  const m = document.getElementById('message');
+  m.textContent = text;
+  m.className = 'message ' + kind;
+}
+function updateStats(){
+  document.getElementById('statPlayed') && (document.getElementById('statPlayed').textContent = played);
+  document.getElementById('statFirst') && (document.getElementById('statFirst').textContent = firstTry);
+}
+function finishRound(){
+  finished = true;
+  document.getElementById('btnCheck').hidden = true;
+  document.getElementById('btnShow').hidden = true;
+  document.getElementById('btnNext').hidden = false;
+  played++;
+  updateStats();
+  document.getElementById('btnNext').focus();
+}
+
+/* ---------- Acties ---------- */
+function check(){
+  if(finished) return;
+  const inputs = [...game.querySelectorAll('input.answer')];
+  let wrong = 0;
+  inputs.forEach(inp=>{
+    const r = current.rows[+inp.dataset.i];
+    const ok = inp.dataset.kind==='ing' ? sameName(inp.value, r.ing) : sameAmt(inp.value, r.amt);
+    inp.classList.toggle('ok', ok);
+    inp.classList.toggle('bad', !ok);
+    if(!ok) wrong++;
+  });
+  checks++;
+  if(wrong===0){
+    inputs.forEach(inp=>{ inp.readOnly = true; });
+    if(checks===1){ firstTry++; }
+    setMessage(checks===1 ? 'Juist, meteen goed! 🎉' : 'Juist!', 'ok');
+    finishRound();
+  } else {
+    const first = inputs.find(i=>i.classList.contains('bad'));
+    setMessage(wrong===1 ? '1 antwoord is fout. Pas het aan en check opnieuw, of druk op Toon.'
+                         : wrong+' antwoorden zijn fout. Pas ze aan en check opnieuw, of druk op Toon.', 'bad');
+    if(first) first.focus();
+  }
+}
+
+function reveal(){
+  if(finished) return;
+  usedReveal = true;
+  game.querySelectorAll('input.answer').forEach(inp=>{
+    const r = current.rows[+inp.dataset.i];
+    inp.value = inp.dataset.kind==='ing' ? r.ing : r.amt;
+    inp.classList.remove('ok','bad');
+    inp.classList.add('revealed');
+    inp.readOnly = true;
+  });
+  setMessage('Dit is het juiste antwoord. Ga door naar het volgende kaartje.', 'info');
+  finishRound();
+}
+
+function next(){
+  buildRound();
+  render();
+}
+
+/* ---------- Start ---------- */
+(async function init(){
+  try{
+    all = await loadCocktails();
+    if(all.length===0) throw new Error('Geen cocktails gevonden');
+    next();
+  }catch(err){
+    game.innerHTML = '<div class="message bad">Kon het menu niet laden ('+escapeHtml(err.message)+').<br>Open deze pagina via de website, niet als los bestand.</div>';
+  }
+})();
+</script>
+</body>
+</html>
