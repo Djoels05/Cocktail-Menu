@@ -1176,11 +1176,11 @@ function escapeHtml(s){
 }
 function escapeAttr(s){ return escapeHtml(s); }
 
-/* ================= Bestellen via ntfy.sh =================
-   Kies een eigen, moeilijk te raden topicnaam. Iedereen die
-   de topicnaam kent, kan meelezen én berichten sturen.
-*/
-const NTFY_TOPIC = 'JuulFraeyman-cocktails-xyz123'; // <-- pas dit aan!
+/* ================= Bestellen =================
+   ntfy.sh laat sinds 16 dec 2026 geen publicaties meer toe vanuit webpagina's op andere
+   sites. De bestelling gaat daarom naar een eigen Cloudflare Worker, die ze server-side
+   doorstuurt naar ntfy.sh. Het ntfy-topic staat als geheime variabele in die Worker. */
+const ORDER_URL = 'https://hbar.juulfraeyman123.workers.dev';
 
 let pendingOrder = null; // { naam: cocktailnaam, btn: knopelement }
 
@@ -1217,16 +1217,15 @@ function verstuurBestelling(){
 
   if(btn){ btn.disabled = true; btn.classList.add('ordered'); btn.textContent = '✓'; }
 
-  // Titel, prioriteit en tags gaan in de URL in plaats van in headers: zo is dit een
-  // "simpel" verzoek en vraagt de browser vooraf geen toestemming (CORS-preflight).
-  fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?title=${encodeURIComponent('Cocktail besteld')}&priority=high&tags=cocktail`, {
+  fetch(ORDER_URL, {
     method: 'POST',
-    body: `${naam} — voor ${besteller}`
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cocktail: naam, besteller })
   })
   .then(async (res) => {
     if(!res.ok){
       const txt = await res.text().catch(()=> '');
-      throw new Error(`ntfy gaf ${res.status} ${res.statusText} — ${txt}`);
+      throw new Error(`Bestelserver gaf ${res.status} ${res.statusText} — ${txt}`);
     }
     if(btn){
       setTimeout(()=>{
@@ -1240,7 +1239,7 @@ function verstuurBestelling(){
     console.error('Bestelling mislukt:', err);
     const netwerkfout = err instanceof TypeError;
     alert('Bestelling versturen mislukt:\n' + (netwerkfout
-      ? 'ntfy.sh gaf geen antwoord (' + err.message + '). Probeer het zo nog eens.'
+      ? 'de bestelserver gaf geen antwoord (' + err.message + '). Probeer het zo nog eens.'
       : err.message));
     if(btn){ btn.disabled = false; btn.classList.remove('ordered'); btn.textContent = '+'; }
   });
