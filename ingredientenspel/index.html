@@ -156,9 +156,53 @@ function shuffle(a){
 }
 function randInt(min,max){ return min+Math.floor(Math.random()*(max-min+1)); }
 
-// Naam: hoofdletters, accenten, spaties en leestekens maken niet uit.
-function normName(s){
-  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// Naam: hoofdletters, accenten, spaties en leestekens maken niet uit. Daarnaast tellen
+// bijwoorden als "London Dry", "lichte/donkere" of "Earl Grey infused" niet mee, is
+// "citroen" genoeg voor "citroensap", "suiker" genoeg voor "suikersiroop", enzovoort.
+const DROP_WORDS = new Set([
+  'london','dry','lichte','licht','donkere','donker','witte','wit','blanco','infused','earl','grey',
+  'verse','vers','volle','likeur','blue','blauwe','oude','jonge'
+]);
+// Engelse woorden worden als Nederlandse gelezen.
+const WORD_MAP = {
+  lemon:'citroen', lime:'limoen', grapefruit:'pompelmoes', juice:'sap',
+  sugar:'suiker', syrup:'siroop', simple:'simpele'
+};
+// Extra goedgekeurde antwoorden per ingrediënt (sleutel = de genormaliseerde juiste naam).
+const ALIASES = {
+  suikersiroop:['suiker','siroop','simpelesiroop','simpelsiroop','suikerwater'],
+  suikerklontje:['suiker','suikerklont','klontje'],
+  soda:['sodawater','spuitwater','bruiswater','sparklingwater'],
+  spuitwater:['soda','sodawater','bruiswater','sparklingwater'],
+  triplesec:['cointreau','oranjelikeur'],
+  cointreau:['triplesec','oranjelikeur'],
+  bourbon:['whiskey','whisky'],
+  rye:['ryewhiskey','whiskey','whisky'],
+  ryewhiskey:['rye','whiskey','whisky'],
+  cognac:['brandy'],
+  angosturabitter:['angostura','angosturabitters'],
+  angosturabitters:['angostura','angosturabitter'],
+  orangebitters:['orangebitter','oranjebitter','oranjebitters'],
+  koffielikeur:['koffie','kahlua'],
+  espresso:['koffie'],
+  room:['slagroom','cream','volleroom'],
+  gemberbier:['gingerbeer'],
+  tonic:['tonicwater'],
+  porto:['port','portwijn'],
+  rodewijn:['wijn'],
+  eiwit:['eiwitten','eggwhite']
+};
+function canonName(s){
+  let t = String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  t = t.replace(/\b(sweet|red|zoete) vermouth\b/g,'rode vermouth')
+       .replace(/\bdry vermouth\b/g,'droge vermouth')
+       .replace(/\begg white\b/g,'eiwit');
+  const words = t.split(/[^a-z0-9]+/).filter(Boolean)
+    .map(w => WORD_MAP[w] || w)
+    .filter(w => !DROP_WORDS.has(w));
+  let k = words.join('');
+  if(k.length > 3 && k.endsWith('sap')) k = k.slice(0,-3);   // "citroensap" = "citroen"
+  return k;
 }
 function levenshtein(a,b){
   const dp = Array.from({length:a.length+1}, (_,i)=>[i]);
@@ -171,11 +215,22 @@ function levenshtein(a,b){
   return dp[a.length][b.length];
 }
 function sameName(input, correct){
-  const a = normName(input), b = normName(correct);
-  if(!a) return false;
-  if(a===b) return true;
+  const typed = canonName(input);
+  if(!typed) return false;
+  // "Bourbon/rye": elk van de delen is goed.
+  const keys = new Set([canonName(correct)]);
+  String(correct).split('/').forEach(part=>{
+    const k = canonName(part);
+    if(!k) return;
+    keys.add(k);
+    (ALIASES[k]||[]).forEach(x=>keys.add(x));
+  });
+  if(keys.has(typed)) return true;
   // Eén tikfout toegestaan bij langere namen.
-  return b.length >= 7 && levenshtein(a,b) <= 1;
+  for(const k of keys){
+    if(k.length >= 7 && levenshtein(typed,k) <= 1) return true;
+  }
+  return false;
 }
 // Hoeveelheid: "30ml", "30 ml", "30,0" en "7,5" worden herkend; bij "ml" mag de eenheid ontbreken.
 function normAmt(s){
