@@ -366,6 +366,17 @@
     height:36px;
   }
   .glass-icon svg{display:block;}
+  .name-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tiki-icon{
+    flex-shrink:0;
+    width:30px;
+    height:30px;
+  }
+  .tiki-icon svg{display:block; width:100%; height:100%;}
   .card-tag{
     display:inline-block;
     font-size:0.65rem;
@@ -1004,6 +1015,34 @@ function deriveGlass(meta){
 }
 
 // Bouwt een klein SVG-pictogram van de glasvorm, gevuld met de kleur van de cocktail.
+// Tiki-totempaal in lineart, in dezelfde streekdikte als de glasiconen.
+function tikiIconSVG(){
+  const ink = '#1A1410';
+  const st = `fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"`;
+  return `<svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="Tiki totempaal">
+    <!-- paal -->
+    <path d="M13,14 V7 Q13,3 17,3 H23 Q27,3 27,7 V14 Z" ${st}/>
+    <path d="M13,14 H27 V25 H13 Z" ${st}/>
+    <path d="M13,25 H27 V37 H13 Z" ${st}/>
+    <!-- bovenste gezicht: oren, ogen, grijns -->
+    <path d="M13,6.5 L9,5 V10 L13,10" ${st}/>
+    <path d="M27,6.5 L31,5 V10 L27,10" ${st}/>
+    <circle cx="17.2" cy="8" r="1.5" ${st}/>
+    <circle cx="22.8" cy="8" r="1.5" ${st}/>
+    <path d="M16.5,11.7 H23.5" ${st}/>
+    <!-- middelste gezicht: armen, wenkbrauwen, neus -->
+    <path d="M13,16.5 L8,19.5 L13,22.5" ${st}/>
+    <path d="M27,16.5 L32,19.5 L27,22.5" ${st}/>
+    <path d="M15.5,17.3 H18.5 M21.5,17.3 H24.5" ${st}/>
+    <path d="M20,18.8 L17.8,23 H22.2 Z" ${st}/>
+    <!-- onderste gezicht: ogen en open mond met tanden -->
+    <path d="M15.3,28.2 H18.2 M21.8,28.2 H24.7" ${st}/>
+    <path d="M16,31.5 H24 V35 H16 Z" ${st}/>
+    <path d="M18,31.5 V33 M20,31.5 V33.5 M22,31.5 V33" ${st}/>
+    <!-- voet -->
+    <path d="M10.5,37 H29.5" ${st}/>
+  </svg>`;
+}
 function glassIconSVG(shape, color){
   const ink = '#1A1410';
   const fillAttrs = `fill="${color}" stroke="${ink}" stroke-width="0.6" stroke-opacity="0.25"`;
@@ -1154,7 +1193,10 @@ function render(){
         <div class="card-head">
           <div class="card-head-text">
             <span class="card-tag">${escapeHtml((c.categories||[c.category]).join(' · '))}</span>
-            <h3>${escapeHtml(c.name)}</h3>
+            <div class="name-row">
+              <h3>${escapeHtml(c.name)}</h3>
+              ${(c.categories||[]).includes('Tiki') ? `<span class="tiki-icon" title="Tiki">${tikiIconSVG()}</span>` : ''}
+            </div>
           </div>
           <div class="glass-icon">${glassIconSVG(c.glass, c.color||'#cccccc')}</div>
         </div>
