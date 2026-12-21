@@ -869,7 +869,7 @@ const SEED = [
     specs:[{i:"Vodka",a:"40 ml"},{i:"Triple sec",a:"15 ml"},{i:"Cranberrysap",a:"30 ml"},{i:"Limoensap",a:"15 ml"}], meta:"Coupeglas, sinaasappelzeste", image:"", flavors:["fruitig","zuur","zoet"], color:"#e0507a", favorite:"Els' favoriet"},
   
   {name:"Espresso Martini", category:"Vodka", desc:"Zoet, sterk en klaarwakker — dessert en borrel ineen.",
-    specs:[{i:"Vodka",a:"30 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Verse espresso",a:"30 ml"}], meta:"Martini glass, 3 koffiebonen", image:"", flavors:["zoet","sterk"], color:"#3b2314"},
+    specs:[{i:"Vodka",a:"30 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Verse espresso",a:"30 ml"}], meta:"Martini glass, 3 koffiebonen", image:"", flavors:["zoet","sterk"], color:"#2a1608", crema:"#b07a45"},
   
   {name:"Aperol Spritz", category:"Bubbels", desc:"Licht, bitterzoet en oneindig terrasvriendelijk.",
     specs:[{i:"Aperol",a:"60 ml"},{i:"Prosecco",a:"90 ml"},{i:"Soda",a:"scheutje"}], meta:"Wijnglas, sinaasappelschijf", image:"", flavors:["bitter","fris","fruitig"], color:"#f28c28"},
@@ -1018,7 +1018,7 @@ function deriveGlass(meta){
 }
 
 // Bouwt een klein SVG-pictogram van de glasvorm, gevuld met de kleur van de cocktail.
-function glassIconSVG(shape, color, foam, float){
+function glassIconSVG(shape, color, foam, float, crema){
   const ink = '#1A1410';
   const fillAttrs = `fill="${color}" stroke="${ink}" stroke-width="0.6" stroke-opacity="0.25"`;
   const shapes = {
@@ -1078,13 +1078,20 @@ function glassIconSVG(shape, color, foam, float){
       'M12.05,17 L27.95,17 L27.73,20 L12.27,20 Z'
     ]
   };
+  // Crema (espresso): zelfde stijl als het schuim, maar dunner en bruin.
+  const cremaShapes = {
+    martini: [
+      'M8.4,8.8 L31.6,8.8 L29.4,11.2 L10.6,11.2 Z',
+      'M10.6,11.2 L29.4,11.2 L20,21.3 Z'
+    ]
+  };
   let svg = shapes[shape] || shapes.rocks;
-  const parts = foam && foamShapes[shapes[shape] ? shape : 'rocks'];
+  const parts = crema ? cremaShapes[shape] : foam && foamShapes[shapes[shape] ? shape : 'rocks'];
   if(parts){
     const [top, body, band] = parts;
     const layers = `<path d="${body}" ${fillAttrs}/>`
       + (float && band ? `<path d="${band}" fill="${float}"/>` : '')
-      + `<path d="${top}" fill="#ffffff" stroke="${ink}" stroke-width="0.6" stroke-opacity="0.25"/>`;
+      + `<path d="${top}" fill="${crema || '#ffffff'}" stroke="${ink}" stroke-width="0.6" stroke-opacity="0.25"/>`;
     svg = svg.replace(/<path [^>]*stroke-opacity="0\.25"\/>/, layers);
   }
   return `<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">${svg}</svg>`;
@@ -1200,7 +1207,7 @@ function render(){
               ${(c.categories||[]).includes('Tiki') ? `<img class="tiki-icon" src="images/tiki.png" alt="Tiki" title="Tiki">` : ''}
             </div>
           </div>
-          <div class="glass-icon">${glassIconSVG(c.glass, c.color||'#cccccc', c.foam, c.float)}</div>
+          <div class="glass-icon">${glassIconSVG(c.glass, c.color||'#cccccc', c.foam, c.float, c.crema)}</div>
         </div>
         ${c.desc ? `<div class="card-desc">${escapeHtml(c.desc)}</div>` : ''}
         ${c.original ? `<div class="original-badge"><span class="mark">✦</span>Original Creation</div>` : ''}
