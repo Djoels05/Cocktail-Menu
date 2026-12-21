@@ -916,7 +916,7 @@ const SEED = [
     specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["sterk","zoet"], color:"#401a03"},
 
   {name:"White Russian", category:"Vodka", desc:"Een Black Russian met room — romig, zoet en verraderlijk sterk.",
-    specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Volle Room",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["zoet","sterk"], color:"#a67f67"},
+    specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Volle Room",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["zoet","sterk"], color:"#241005", foam:true},
 
   {name:"Italian Gin & Tonic", category:"Gin", desc:"Het huwelijk van een Negroni en een G&T.",
     specs:[{i:"Gin",a:"50 ml"},{i:"Campari",a:"15 ml"},{i:"Rode vermouth",a:"15 ml"},{i:"Tonic",a:""}], meta:"Highball, rozemarijn", image:"", flavors:["bitter","fris"], color:"#ff8284"},
@@ -1060,7 +1060,7 @@ function glassIconSVG(shape, color, foam, float){
       <line x1="13" y1="31" x2="27" y2="31" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>
     `
   };
-  // Cocktails met eiwit: wit schuimlaagje tot aan de rand, de drank eronder.
+  // Cocktails met eiwit of een roomlaag (foam:true): wit laagje tot aan de rand, de drank eronder.
   // Per glasvorm: [schuim, drank, optioneel zwevend laagje (bv. rode wijn) onder het schuim].
   const foamShapes = {
     martini: [
@@ -1095,7 +1095,7 @@ function uid(){ return 'c'+Date.now()+Math.random().toString(16).slice(2,7); }
 function loadData(){
   const statusEl = document.getElementById('status');
   cocktails = SEED.map(c=>({id:uid(), ...c}));
-  cocktails.forEach(c=>{ c.categories = deriveCategories(c); c.glass = deriveGlass(c.meta); c.foam = c.specs.some(s=>s.i.toLowerCase()==='eiwit'); });
+  cocktails.forEach(c=>{ c.categories = deriveCategories(c); c.glass = deriveGlass(c.meta); c.foam = c.foam || c.specs.some(s=>s.i.toLowerCase()==='eiwit'); });
   statusEl.textContent = cocktails.length + ' cocktails in je thuisbar';
   renderFilters();
   renderFlavorFilters();
