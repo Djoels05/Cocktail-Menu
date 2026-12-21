@@ -1014,7 +1014,7 @@ function deriveGlass(meta){
   if(m.includes('coupe')) return 'coupe';
   if(m.includes('wijnglas')) return 'wine';
   if(m.includes('koperen beker') || m.includes('mule')) return 'mug';
-  if(m.includes('zoutrand')) return 'margarita';
+  if(m.includes('zoutrand')) return 'martini';
   if(m.includes('longdrink') || m.includes('highball')) return 'highball';
   if(m.includes('tumbler') || m.includes('rocks')) return 'rocks';
   return 'rocks';
@@ -1055,12 +1055,6 @@ function glassIconSVG(shape, color, foam, float, crema){
       <path d="M13.3,14 L26.7,14 L26.7,29.3 L13.3,29.3 Z" ${fillAttrs}/>
       <path d="M12,10 L28,10 L28,30 L12,30 Z" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M28,14 C34,14 34,25 28,25" fill="none" stroke="${ink}" stroke-width="1.6"/>
-    `,
-    margarita: `
-      <path d="M7.5,10.7 L32.5,10.7 L20.6,24.3 L19.4,24.3 Z" ${fillAttrs}/>
-      <path d="M5,9 L35,9 L21,26 L19,26 Z" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>
-      <line x1="20" y1="26" x2="20" y2="31" stroke="${ink}" stroke-width="1.6"/>
-      <line x1="13" y1="31" x2="27" y2="31" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>
     `
   };
   // Cocktails met eiwit of een roomlaag (foam:true): wit laagje tot aan de rand, de drank eronder.
