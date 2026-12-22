@@ -707,6 +707,21 @@
     stroke-linejoin:round;
   }
 
+  .unit-toggle{
+    display:block;
+    margin:0 0 12px auto;
+    padding:5px 12px;
+    background:var(--green-mid);
+    border:1px solid var(--line);
+    border-radius:4px;
+    color:var(--brass);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    cursor:pointer;
+  }
+  .unit-toggle:hover{border-color:var(--brass-bright);}
+  .unit-toggle .on{color:var(--brass-bright); font-weight:600; text-decoration:underline;}
+
 </style>
 </head>
 <body>
@@ -741,6 +756,8 @@
       </div>
       <div class="sub">Wat Juul voor u kan maken</div>
     </header>
+
+    <button class="unit-toggle" id="unitToggle" type="button" aria-label="Wissel tussen milliliter en ounce"><span data-unit="ml">ml</span> / <span data-unit="oz">oz</span></button>
 
     <div class="controls">
       <div class="search-box">
@@ -1170,6 +1187,32 @@ function normalizeSearchText(value){
     .replace(/[\\u0300-\\u036f]/g, '');
 }
 
+// Eenheid voor de hoeveelheden: ml (zoals in de data) of oz, afgerond op 1/4 oz.
+let unit = 'ml';
+try{ if(localStorage.getItem('hbar-eenheid') === 'oz') unit = 'oz'; }catch(e){}
+
+function formatAmount(a){
+  const match = /^([\d.,]+)\s*ml$/i.exec(a || '');
+  if(unit !== 'oz' || !match) return a;
+  const ml = parseFloat(match[1].replace(',', '.'));
+  const quarters = Math.max(1, Math.round(ml / 29.5735 * 4));
+  const whole = Math.floor(quarters / 4);
+  const fraction = ['', '¼', '½', '¾'][quarters % 4];
+  return (whole || '') + (whole && fraction ? ' ' : '') + fraction + ' oz';
+}
+
+function showUnit(){
+  document.querySelectorAll('#unitToggle [data-unit]').forEach(el=>el.classList.toggle('on', el.dataset.unit === unit));
+}
+
+document.getElementById('unitToggle').addEventListener('click', ()=>{
+  unit = unit === 'ml' ? 'oz' : 'ml';
+  try{ localStorage.setItem('hbar-eenheid', unit); }catch(e){}
+  showUnit();
+  render();
+});
+showUnit();
+
 function render(){
   const grid = document.getElementById('grid');
   const q = normalizeSearchText(document.getElementById('search').value);
@@ -1212,7 +1255,7 @@ function render(){
         ${c.favorite ? `<div class="favorite-badge"><span class="star">★</span>${escapeHtml(c.favorite)}</div>` : ''}
         ${(c.flavors&&c.flavors.length) ? `<div class="flavor-tags">${c.flavors.map(f=>`<span class="flavor-badge">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
         <div class="specs">
-          ${(c.specs||[]).map(s=>`<div><span class="ing">${escapeHtml(s.i)}</span><span class="amt">${escapeHtml(s.a)}</span></div>`).join('')}
+          ${(c.specs||[]).map(s=>`<div><span class="ing">${escapeHtml(s.i)}</span><span class="amt">${escapeHtml(formatAmount(s.a))}</span></div>`).join('')}
         </div>
         ${c.meta ? `<div class="meta-line">${escapeHtml(c.meta)}</div>` : ''}
       </div>
