@@ -856,7 +856,7 @@ const SEED = [
     specs:[{i:"Gin",a:"30 ml"},{i:"Campari",a:"30 ml"},{i:"Rode vermouth",a:"30 ml"}], meta:"Tumbler, sinaasappelschil", image:"", flavors:["bitter","sterk"], color:"#e02828"},
   
   {name:"Martini", category:"Gin", desc:"Strak, ijskoud en droog — roeren, niet schudden.",
-    specs:[{i:"Gin",a:"60 ml"},{i:"Droge vermouth",a:"15 ml"},{i:"Orange Bitters",a:"1 dash"}], meta:"Martiniglas, olijf of citroenzeste", image:"", flavors:["sterk"], color:"#f4f1e0"},
+    specs:[{i:"Gin",a:"60 ml"},{i:"Droge vermouth",a:"30 ml"},{i:"Orange Bitters",a:"1 dash"}], meta:"Martiniglas, olijf of citroenzeste", image:"", flavors:["sterk"], color:"#f4f1e0"},
   
   {name:"Mojito", category:"Rum", desc:"Fris, minty en sprankelend — Cubaanse zomer in een glas.",
     specs:[{i:"Witte rum",a:"60 ml"},{i:"Limoensap",a:"30 ml"},{i:"Suikersiroop",a:"22.5 ml"},{i:"Munt",a:"8 blaadjes"},{i:"Soda",a:"aanvullen"}], meta:"Longdrinkglas, muntbosje", image:"", flavors:["fris","zuur","zoet"], color:"#bfe3b0"},
@@ -1222,7 +1222,6 @@ function render(){
     const searchableText = [
       c.name,
       c.category,
-      c.meta,
       ...(c.specs || []).map(s => s.i),
       ...(c.flavors || [])
     ].map(normalizeSearchText).join(' ');
