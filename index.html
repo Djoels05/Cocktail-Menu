@@ -749,6 +749,19 @@
     transform:rotate(20deg);
   }
 
+  /* h-streep (gereduceerde constante van Planck): rechtopstaande h uit hetzelfde lettertype + eigen streepje */
+  .hb{position:relative; display:inline-block; line-height:1; text-transform:none; font-style:normal;}
+  .hb::after{
+    content:"";
+    position:absolute;
+    left:-0.02em; top:0.22em;
+    width:0.4em; height:0.075em;
+    background:currentColor;
+    transform:rotate(-18deg);
+    }
+  .logo-badge .hb::after, .brand-badge .hb::after{top:0.17em;
+  }
+
 </style>
 </head>
 <body>
@@ -762,11 +775,11 @@
     </svg>
   </button>
 
-  <div class="logo-badge" aria-hidden="true">ℏ</div>
+  <div class="logo-badge" aria-hidden="true"><span class="hb">h</span></div>
 
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <nav class="drawer" id="drawer">
-    <div class="drawer-title">ℏbar</div>
+    <div class="drawer-title"><span class="hb">h</span>bar</div>
     <button class="drawer-link active" data-view="menu">Menu</button>
     <button class="drawer-link" data-view="drankkast">Onze drankkast</button>
     <button class="drawer-link" data-view="fotos">Foto's</button>
@@ -778,7 +791,7 @@
     <header>
       <div class="title-row">
         <span class="title-line"></span>
-        <h1>ℏbar</h1>
+        <h1><span class="hb">h</span>bar</h1>
         <span class="title-line"></span>
       </div>
       <div class="sub">Wat Juul voor u kan maken</div>

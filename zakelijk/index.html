@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ℏbar — Bartending op events</title>
-<meta name="description" content="Juul van ℏbar verzorgt de cocktails op jouw feest of event.">
+<title>ħbar — Bartending op events</title>
+<meta name="description" content="Juul van ħbar verzorgt de cocktails op jouw feest of event.">
 <link rel="icon" type="image/png" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <style>
@@ -164,13 +164,26 @@
     .hero{padding:64px 20px 56px;}
     .about-img-right,.about-img-left{float:none; width:100%; margin:1.4em 0;}
   }
+  /* h-streep (gereduceerde constante van Planck): rechtopstaande h uit hetzelfde lettertype + eigen streepje */
+  .hb{position:relative; display:inline-block; line-height:1; text-transform:none; font-style:normal;}
+  .hb::after{
+    content:"";
+    position:absolute;
+    left:-0.02em; top:0.22em;
+    width:0.4em; height:0.075em;
+    background:currentColor;
+    transform:rotate(-18deg);
+    }
+  .logo-badge .hb::after, .brand-badge .hb::after{top:0.17em;
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-badge" aria-hidden="true">ℏ</span>ℏbar</a>
+    <a class="brand" href="#top"><span class="brand-badge" aria-hidden="true"><span class="hb">h</span></span><span><span class="hb">h</span>bar</span></a>
     <nav class="topnav" aria-label="Hoofdmenu">
       <a href="#over-mij">Over mij</a>
       <a href="#aanbod">Aanbod</a>
@@ -199,7 +212,7 @@
   <section class="section" id="over-mij">
     <div class="section-head">
       <h2>Over Mij</h2>
-      <div class="sub">Het gezicht achter de ℏbar</div>
+      <div class="sub">Het gezicht achter de <span class="hb">h</span>bar</div>
     </div>
     <div class="about-content">
       <div class="about-text">
@@ -298,7 +311,7 @@
 </main>
 
 <footer class="bottom">
-  ℏbar &middot; Juul
+  <span class="hb">h</span>bar &middot; Juul
 </footer>
 
 </body>
