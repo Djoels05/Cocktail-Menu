@@ -708,9 +708,12 @@
   }
 
   .unit-toggle{
-    display:block;
+    display:flex;
+    position:relative;
     margin:0 0 12px auto;
-    padding:5px 12px;
+    width:92px; height:30px;
+    padding:0;
+    overflow:hidden;
     background:var(--green-mid);
     border:1px solid var(--line);
     border-radius:4px;
@@ -720,7 +723,31 @@
     cursor:pointer;
   }
   .unit-toggle:hover{border-color:var(--brass-bright);}
-  .unit-toggle .on{color:var(--brass-bright); font-weight:600; text-decoration:underline;}
+  /* Twee helften, schuin gescheiden van boven- tot onderrand. */
+  .unit-toggle span{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .unit-toggle [data-unit="ml"]{
+    margin-right:-6px;
+    clip-path:polygon(0 0, 50.5px 0, 40.5px 100%, 0 100%);
+  }
+  .unit-toggle [data-unit="oz"]{
+    margin-left:-6px;
+    clip-path:polygon(11.5px 0, 100% 0, 100% 100%, 1.5px 100%);
+  }
+  .unit-toggle .on{background:var(--parchment); color:var(--green-deep); font-weight:600;}
+  .unit-toggle::after{
+    content:"";
+    position:absolute;
+    left:50%; top:-3px; bottom:-3px;
+    width:1px;
+    background:var(--brass);
+    transform:rotate(20deg);
+  }
 
 </style>
 </head>
@@ -757,7 +784,7 @@
       <div class="sub">Wat Juul voor u kan maken</div>
     </header>
 
-    <button class="unit-toggle" id="unitToggle" type="button" aria-label="Wissel tussen milliliter en ounce"><span data-unit="ml">ml</span> / <span data-unit="oz">oz</span></button>
+    <button class="unit-toggle" id="unitToggle" type="button" aria-label="Wissel tussen milliliter en ounce"><span data-unit="ml">ml</span><span data-unit="oz">oz</span></button>
 
     <div class="controls">
       <div class="search-box">
