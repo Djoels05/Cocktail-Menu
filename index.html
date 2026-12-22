@@ -1238,7 +1238,7 @@ function formatAmount(a){
   const quarters = Math.max(1, Math.round(ml / 29.5735 * 4));
   const whole = Math.floor(quarters / 4);
   const fraction = ['', '¼', '½', '¾'][quarters % 4];
-  return (whole || '') + (whole && fraction ? ' ' : '') + fraction + ' oz';
+  return (whole || '') + fraction + ' oz';
 }
 
 function showUnit(){
