@@ -303,7 +303,7 @@
     font-size:0.75rem;
     transition:transform 0.2s ease;
   }
-  .filter-group.open .filter-toggle-chevron{transform:rotate(180deg);}
+  .filter-group.open > .filter-toggle .filter-toggle-chevron{transform:rotate(180deg);}
 
   .filter-collapsible{
     display:grid;
@@ -311,7 +311,10 @@
     transition:grid-template-rows 0.25s ease;
   }
   .filter-collapsible > div{overflow:hidden;}
-  .filter-group.open .filter-collapsible{grid-template-rows:1fr;}
+  .filter-group.open > .filter-collapsible{grid-template-rows:1fr;}
+  .filter-group-main{margin-bottom:24px;}
+  .filter-sub{padding:10px 0 0 12px;}
+  .filter-sub .filter-group:last-child{margin-bottom:0;}
 
   .grid{
     display:grid;
@@ -805,33 +808,43 @@
       </div>
     </div>
 
-    <div class="filter-group" id="filterGroupType">
-      <button class="filter-toggle" id="filterToggle" aria-expanded="false" type="button">
-        <span class="filter-toggle-label" id="filterToggleLabel">Type Drank</span>
+    <div class="filter-group filter-group-main" id="filterGroupAll">
+      <button class="filter-toggle" id="allFiltersToggle" aria-expanded="false" type="button">
+        <span class="filter-toggle-label" id="allFiltersToggleLabel">Filters</span>
         <span class="filter-toggle-chevron">▾</span>
       </button>
       <div class="filter-collapsible"><div>
-        <div class="filters" id="filters"></div>
-      </div></div>
-    </div>
+        <div class="filter-sub">
+      <div class="filter-group" id="filterGroupType">
+        <button class="filter-toggle" id="filterToggle" aria-expanded="false" type="button">
+          <span class="filter-toggle-label" id="filterToggleLabel">Type Drank</span>
+          <span class="filter-toggle-chevron">▾</span>
+        </button>
+        <div class="filter-collapsible"><div>
+          <div class="filters" id="filters"></div>
+        </div></div>
+      </div>
 
-    <div class="filter-group" id="filterGroupFlavor">
-      <button class="filter-toggle" id="flavorToggle" aria-expanded="false" type="button">
-        <span class="filter-toggle-label" id="flavorToggleLabel">Smaak</span>
-        <span class="filter-toggle-chevron">▾</span>
-      </button>
-      <div class="filter-collapsible"><div>
-        <div class="filters filters-flavor" id="flavorFilters"></div>
-      </div></div>
-    </div>
+      <div class="filter-group" id="filterGroupFlavor">
+        <button class="filter-toggle" id="flavorToggle" aria-expanded="false" type="button">
+          <span class="filter-toggle-label" id="flavorToggleLabel">Smaak</span>
+          <span class="filter-toggle-chevron">▾</span>
+        </button>
+        <div class="filter-collapsible"><div>
+          <div class="filters filters-flavor" id="flavorFilters"></div>
+        </div></div>
+      </div>
 
-    <div class="filter-group" id="filterGroupMoment">
-      <button class="filter-toggle" id="momentToggle" aria-expanded="false" type="button">
-        <span class="filter-toggle-label" id="momentToggleLabel">Categorie</span>
-        <span class="filter-toggle-chevron">▾</span>
-      </button>
-      <div class="filter-collapsible"><div>
-        <div class="filters" id="momentFilters"></div>
+      <div class="filter-group" id="filterGroupMoment">
+        <button class="filter-toggle" id="momentToggle" aria-expanded="false" type="button">
+          <span class="filter-toggle-label" id="momentToggleLabel">Categorie</span>
+          <span class="filter-toggle-chevron">▾</span>
+        </button>
+        <div class="filter-collapsible"><div>
+          <div class="filters" id="momentFilters"></div>
+        </div></div>
+      </div>
+        </div>
       </div></div>
     </div>
 
@@ -1308,6 +1321,8 @@ function render(){
     const matchQ = !q || searchableText.includes(q);
     return matchCat && matchFlavor && matchMoment && matchQ;
   });
+  const total = activeFilters.size + activeFlavors.size + activeMoments.size;
+  document.getElementById('allFiltersToggleLabel').innerHTML = 'Filters' + (total>0 ? ` <span class="count">(${total})</span>` : '');
   grid.innerHTML = '';
   if(list.length===0){
     grid.innerHTML = '<div class="empty">Geen cocktails gevonden.</div>';
@@ -1437,6 +1452,7 @@ function setupFilterGroupToggle(groupId, btnId){
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 }
+setupFilterGroupToggle('filterGroupAll', 'allFiltersToggle');
 setupFilterGroupToggle('filterGroupType', 'filterToggle');
 setupFilterGroupToggle('filterGroupFlavor', 'flavorToggle');
 setupFilterGroupToggle('filterGroupMoment', 'momentToggle');
