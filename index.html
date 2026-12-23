@@ -386,18 +386,6 @@
     font-weight:600;
     margin-bottom:6px;
   }
-  .moment-tag{
-    display:inline-block;
-    font-size:0.6rem;
-    letter-spacing:1.2px;
-    text-transform:uppercase;
-    font-weight:600;
-    color:var(--parchment);
-    background:var(--burgundy);
-    border-radius:10px;
-    padding:1px 8px;
-    margin:0 0 6px 8px;
-  }
   .card-body h3{
     font-family:'Fraunces', serif;
     font-size:1.3rem;
@@ -1333,7 +1321,7 @@ function render(){
       <div class="card-body">
         <div class="card-head">
           <div class="card-head-text">
-            <span class="card-tag">${escapeHtml((c.categories||[c.category]).join(' · '))}</span>${c.moment ? `<span class="moment-tag">${escapeHtml(c.moment)}</span>` : ''}
+            <span class="card-tag">${escapeHtml([...(c.categories||[c.category]), c.moment].filter(Boolean).join(' · '))}</span>
             <div class="name-row">
               <h3>${escapeHtml(c.name)}</h3>
               ${c.moment==='Tiki' ? `<img class="tiki-icon" src="images/tiki.png" alt="Tiki" title="Tiki">` : ''}
