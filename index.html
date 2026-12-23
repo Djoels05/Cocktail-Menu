@@ -901,19 +901,19 @@ const MOMENTS = ["Alle","Aperitief","Digestief","Tiki","Zomers","Klassiekers","H
 const FLAVORS = ["Alle","zoet","zuur","bitter","fruitig","sterk","fris"];
 
 const SEED = [
-  {name:"Gin Tonic", category:"Gin", moments:["Aperitief","Zomers","Klassiekers"], desc:"Kruidig, droog en verfrissend — de klassieker die nooit teleurstelt.",
+  {name:"Gin Tonic", category:"Gin", moments:["Aperitief"], desc:"Kruidig, droog en verfrissend — de klassieker die nooit teleurstelt.",
     specs:[{i:"Gin",a:"60 ml"},{i:"Tonic",a:"150 ml"}], meta:"Longdrinkglas, ijs", image:"", flavors:["bitter","fris"], color:"#eef6f0"},
   
-  {name:"Negroni", category:"Gin", moments:["Aperitief","Klassiekers"], desc:"Bitter, sterk en Italiaans — gelijke delen, geen compromis.",
+  {name:"Negroni", category:"Gin", moments:["Aperitief"], desc:"Bitter, sterk en Italiaans — gelijke delen, geen compromis.",
     specs:[{i:"Gin",a:"30 ml"},{i:"Campari",a:"30 ml"},{i:"Rode vermouth",a:"30 ml"}], meta:"Tumbler, sinaasappelschil", image:"", flavors:["bitter","sterk"], color:"#e02828"},
   
-  {name:"Martini", category:"Gin", moments:["Aperitief","Klassiekers"], desc:"Strak, ijskoud en droog — roeren, niet schudden.",
+  {name:"Martini", category:"Gin", moments:["Aperitief"], desc:"Strak, ijskoud en droog — roeren, niet schudden.",
     specs:[{i:"Gin",a:"60 ml"},{i:"Droge vermouth",a:"30 ml"},{i:"Orange Bitters",a:"1 dash"}], meta:"Martiniglas, olijf of citroenzeste", image:"", flavors:["sterk"], color:"#f4f1e0"},
   
-  {name:"Mojito", category:"Rum", moments:["Zomers","Klassiekers"], desc:"Fris, minty en sprankelend — Cubaanse zomer in een glas.",
+  {name:"Mojito", category:"Rum", moments:["Zomers"], desc:"Fris, minty en sprankelend — Cubaanse zomer in een glas.",
     specs:[{i:"Witte rum",a:"60 ml"},{i:"Limoensap",a:"30 ml"},{i:"Suikersiroop",a:"22.5 ml"},{i:"Munt",a:"8 blaadjes"},{i:"Soda",a:"aanvullen"}], meta:"Longdrinkglas, muntbosje", image:"", flavors:["fris","zuur","zoet"], color:"#bfe3b0"},
   
-  {name:"Daiquiri", category:"Rum", moments:["Zomers","Klassiekers"], desc:"Simpel en perfect: fris, zuur en precies zoet genoeg — meer heeft het niet nodig.",
+  {name:"Daiquiri", category:"Rum", moments:["Klassiekers"], desc:"Simpel en perfect: fris, zuur en precies zoet genoeg — meer heeft het niet nodig.",
     specs:[{i:"Witte rum",a:"60 ml"},{i:"Limoensap",a:"22.5 ml"},{i:"Suikersiroop",a:"22.5 ml"}], meta:"Coupeglas", image:"", flavors:["zuur","zoet","fris"], color:"#f5f0d9"},
   
   {name:"Old Fashioned", category:"Whiskey", moments:["Klassiekers"], desc:"Puur, licht zoet en tijdloos — whiskey zoals het hoort.",
@@ -928,19 +928,19 @@ const SEED = [
   {name:"Manhattan", category:"Whiskey", moments:["Klassiekers"], desc:"Rijk, kruidig en volwassen — New Yorks antwoord op de martini.",
     specs:[{i:"Rye whiskey",a:"60 ml"},{i:"Rode vermouth",a:"30 ml"},{i:"Angostura bitter",a:"2 dashes"}], meta:"Coupeglas, cocktailkers", image:"", flavors:["sterk","bitter","zoet"], color:"#7b2d26"},
   
-  {name:"Margarita", category:"Tequila", moments:["Zomers","Klassiekers","Huisfavorieten"], desc:"Zilt, zuur en zonnig — de tequila-klassieker bij uitstek.",
+  {name:"Margarita", category:"Tequila", moments:["Klassiekers","Huisfavorieten"], desc:"Zilt, zuur en zonnig — de tequila-klassieker bij uitstek.",
     specs:[{i:"Tequila",a:"60 ml"},{i:"Triple sec",a:"22.5 ml"},{i:"Limoensap",a:"22.5 ml"}], meta:"Glas met zoutrand", image:"", flavors:["zuur","fris"], color:"#eef6f0", favorite:"Denis' favoriet"},
   
-  {name:"Moscow Mule", category:"Vodka", moments:["Zomers","Klassiekers"], desc:"Pittig, fris en scherp — traditioneel in koper geserveerd.",
+  {name:"Moscow Mule", category:"Vodka", moments:["Zomers"], desc:"Pittig, fris en scherp — traditioneel in koper geserveerd.",
     specs:[{i:"Vodka",a:"60 ml"},{i:"Gemberbier",a:"120 ml"},{i:"Limoensap",a:"15 ml"}], meta:"Koperen beker, muntblaadje", image:"", flavors:["fris","zuur"], color:"#e8c468"},
   
   {name:"Cosmopolitan", category:"Vodka", moments:["Klassiekers","Huisfavorieten"], desc:"Roze, elegant en fruitig zuur.",
     specs:[{i:"Vodka",a:"40 ml"},{i:"Triple sec",a:"15 ml"},{i:"Cranberrysap",a:"30 ml"},{i:"Limoensap",a:"15 ml"}], meta:"Coupeglas, sinaasappelzeste", image:"", flavors:["fruitig","zuur","zoet"], color:"#e0507a", favorite:"Els' favoriet"},
   
-  {name:"Espresso Martini", category:"Vodka", moments:["Digestief","Klassiekers"], desc:"Zoet, sterk en klaarwakker — dessert en borrel ineen.",
+  {name:"Espresso Martini", category:"Vodka", moments:["Digestief"], desc:"Zoet, sterk en klaarwakker — dessert en borrel ineen.",
     specs:[{i:"Vodka",a:"30 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Verse espresso",a:"30 ml"}], meta:"Martini glass, 3 koffiebonen", image:"", flavors:["zoet","sterk"], color:"#2a1608", crema:"#b07a45"},
   
-  {name:"Aperol Spritz", category:"Bubbels", moments:["Aperitief","Zomers","Klassiekers"], desc:"Licht, bitterzoet en oneindig terrasvriendelijk.",
+  {name:"Aperol Spritz", category:"Bubbels", moments:["Aperitief"], desc:"Licht, bitterzoet en oneindig terrasvriendelijk.",
     specs:[{i:"Aperol",a:"60 ml"},{i:"Prosecco",a:"90 ml"},{i:"Soda",a:"scheutje"}], meta:"Wijnglas, sinaasappelschijf", image:"", flavors:["bitter","fris","fruitig"], color:"#f28c28"},
   
   {name:"Dark 'n' Stormy", category:"Rum", moments:["Klassiekers"], desc:"Pittig, rijk en krachtig — een storm in een glas.",
@@ -952,15 +952,15 @@ const SEED = [
   {name:"The Last Word", category:"Gin", moments:["Digestief","Huisfavorieten"], desc:"Een klassieker in gelijke delen — kruidig, scherp en herbaal.",
     specs:[{i:"London Dry Gin",a:"22.5 ml"},{i:"Groene Chartreuse",a:"22.5 ml"},{i:"Limoensap",a:"22.5 ml"},{i:"Maraschino Likeur",a:"22.5 ml"}], meta:"Martini glass", image:"", flavors:["zuur","sterk","zoet"], color:"#8bc34a", favorite:"Juul's favoriet"},
   
-  {name:"Mai Tai", category:"Rum", moments:["Tiki","Zomers","Klassiekers"], desc:"Tropisch, zoetzuur en verrassend sterk — dé tiki-klassieker.",
+  {name:"Mai Tai", category:"Rum", moments:["Tiki"], desc:"Tropisch, zoetzuur en verrassend sterk — dé tiki-klassieker.",
     specs:[{i:"Donkere Rum",a:"60 ml"},{i:"Curaçao",a:"15 ml"},{i:"Orgeat",a:"15 ml"},{i:"Limoensap",a:"30 ml"},{i:"Suikersiroop",a:"7.5 ml"}], meta:"Rocks glass met munt", image:"", flavors:["zoet","zuur","sterk"], color:"#c1651f"},
-  {name:"Jungle Bird", category:"Rum", moments:["Tiki","Zomers"], desc:"Tropisch, fruitig en met een bitter randje — een tiki-klassieker met karakter.",
+  {name:"Jungle Bird", category:"Rum", moments:["Tiki"], desc:"Tropisch, fruitig en met een bitter randje — een tiki-klassieker met karakter.",
     specs:[{i:"Blackstrap/donkere rum",a:"45 ml"},{i:"Campari",a:"22.5 ml"},{i:"Ananassap",a:"45 ml"},{i:"Limoensap",a:"15 ml"},{i:"Suikersiroop",a:"15 ml"}], meta:"Rocks glass, ananasblad", image:"", flavors:["bitter","fruitig","zuur"], color:"#b2442c"},
   
   {name:"East Village Athletic Club", category:"Tequila", desc:"Sinaasappelig, kruidig en pittig zuur — stevig en verfrissend tegelijk.",
     specs:[{i:"Tequila Blanco",a:"22.5 ml"},{i:"Gele Chartreuse",a:"22.5 ml"},{i:"Citroensap",a:"22.5 ml"},{i:"Grand marnier",a:"22.5 ml"}], meta:"Martini glass", image:"", flavors:["zuur","sterk","fruitig"], color:"#c9a227"},
   
-  {name:"Sidecar", category:"Brandy", moments:["Digestief","Klassiekers"], desc:"De elegante Franse klassieker — zuur, zacht zoet en soepel.",
+  {name:"Sidecar", category:"Brandy", moments:["Klassiekers"], desc:"De elegante Franse klassieker — zuur, zacht zoet en soepel.",
     specs:[{i:"Cognac",a:"60 ml"},{i:"Triple Sec",a:"22.5 ml"},{i:"Citroensap",a:"22.5 ml"}], meta:"Coupe glass", image:"", flavors:["zuur","zoet","sterk"], color:"#b5651d"},
   
   {name:"Love & Murder", category:"Amari", desc:"Bitter, kruidig en scherp zoetzuur — intens en niet voor watjes.",
@@ -969,13 +969,13 @@ const SEED = [
   {name:"Spanish Monk", category:"Gin", desc:"Kruidig, zuur en zijdezacht, met een zilte toets.",
     specs:[{i:"London Dry Gin",a:"45 ml"},{i:"Groene Chartreuse",a:"15 ml"},{i:"Citroensap",a:"22.5 ml"},{i:"Suikersiroop",a:"15 ml"},{i:"Eiwit",a:""},{i:"Saline",a:"3 drops"}], meta:"Coupe glass", image:"", flavors:["zuur","sterk"],color:"#d9df7e"},
   
-  {name:"Campari Tonic", category:"Amari", moments:["Aperitief","Zomers"], desc:"Bitter, fris en dé aperitief.",
+  {name:"Campari Tonic", category:"Amari", moments:["Aperitief"], desc:"Bitter, fris en dé aperitief.",
     specs:[{i:"Campari",a:"60 ml"},{i:"Tonic",a:"150 ml"}], meta:"Highball glass", image:"", flavors:["bitter","fris","fruitig"], color:"#ff4b3b"},
 
   {name:"Negroni Sbagliato", category:"Amari", moments:["Aperitief"], desc:"Een lichtere, bruisende Negroni waarin prosecco de gin vervangt.",
     specs:[{i:"Prosecco",a:"30 ml"},{i:"Campari",a:"30 ml"},{i:"Rode vermouth",a:"30 ml"}], meta:"Tumbler, sinaasappelschil", image:"", flavors:["bitter","zoet","fris"], color:"#ff5252"},
 
-  {name:"Americano", category:"Amari", moments:["Aperitief","Zomers"], desc:"Bitterzoet en licht — de voorloper van de Negroni.",
+  {name:"Americano", category:"Amari", moments:["Aperitief"], desc:"Bitterzoet en licht — de voorloper van de Negroni.",
     specs:[{i:"Campari",a:"30 ml"},{i:"Rode vermouth",a:"45 ml"},{i:"Spuitwater",a:""}], meta:"Highball glass, sinaasappelschil", image:"", flavors:["bitter","zoet","fris"], color:"#f28c28"},
 
   {name:"Earl Grey Mar-tea-ni", category:"Gin", desc:"Geurig, zijdezacht en zoetzuur — een knipoog naar de Martini, met thee.",
@@ -987,7 +987,7 @@ const SEED = [
   {name:"White Russian", category:"Vodka", moments:["Digestief"], desc:"Een Black Russian met room — romig, zoet en verraderlijk sterk.",
     specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Volle Room",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["zoet","sterk"], color:"#241005", foam:true},
 
-  {name:"Italian Gin & Tonic", category:"Gin", moments:["Aperitief","Zomers"], desc:"Het huwelijk van een Negroni en een G&T.",
+  {name:"Italian Gin & Tonic", category:"Gin", moments:["Aperitief"], desc:"Het huwelijk van een Negroni en een G&T.",
     specs:[{i:"Gin",a:"60 ml"},{i:"Campari",a:"15 ml"},{i:"Rode vermouth",a:"15 ml"},{i:"Tonic",a:""}], meta:"Highball, rozemarijn", image:"", flavors:["bitter","fris"], color:"#ff8284"},
   
   {name:"Golden Grace", category:"Gin", desc:"Kruidig, zuur en subtiel zoet — elegant en herbaal.",
@@ -1321,7 +1321,7 @@ function render(){
       <div class="card-body">
         <div class="card-head">
           <div class="card-head-text">
-            <span class="card-tag">${escapeHtml([...(c.categories||[c.category]), ...(c.moments||[])].filter(Boolean).join(' · '))}</span>
+            <span class="card-tag">${escapeHtml([...(c.categories||[c.category]), ...(c.moments||[]).filter(m=>m!=='Huisfavorieten')].filter(Boolean).join(' · '))}</span>
             <div class="name-row">
               <h3>${escapeHtml(c.name)}</h3>
               ${(c.moments||[]).includes('Tiki') ? `<img class="tiki-icon" src="images/tiki.png" alt="Tiki" title="Tiki">` : ''}
