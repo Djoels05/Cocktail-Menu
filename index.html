@@ -993,7 +993,7 @@ const SEED = [
   {name:"Golden Grace", category:"Gin", desc:"Kruidig, zuur en subtiel zoet — elegant en herbaal.",
     specs:[{i:"London Dry Gin",a:"30 ml"},{i:"Gele Chartreuse",a:"22.5 ml"},{i:"Citroensap",a:"22.5 ml"},{i:"Maraschino Likeur",a:"15 ml"}], meta:"Coupe glass", image:"", flavors:["zuur","zoet"], color:"#fffa5c"},
 
-  {name:"Shirley Temple", category:"Mocktail", moments:["Alcoholvrij"], desc:"De alcoholvrije klassieker — zoet, fruitig en bruisend.",
+  {name:"Shirley Temple", category:"", moments:["Alcoholvrij"], desc:"De alcoholvrije klassieker — zoet, fruitig en bruisend.",
     specs:[{i:"Grenadine",a:"30 ml"},{i:"Limoensap",a:"30 ml"},{i:"Spuitwater",a:""}], meta:"Highball glass", image:"", flavors:['zoet','fruitig'], color:"#ff4b3b"},
 
   {name:"Elk's Own", category:"Whiskey", desc:"Fruitig, rond en zijdezacht — een stevige whiskey-klassieker met diepte.",
@@ -1048,8 +1048,8 @@ const SEED = [
     specs:[{i:"Gin",a:"60 ml"},{i:"Suikersiroop",a:"22.5 ml"},{i:"Citroensap",a:"15 ml"},{i:"Verse frambozen",a:"5"},{i:"Eiwit",a:"1"}], meta:"Coupe glass, verse frambozen", image:"", flavors:["fruitig","zuur","zoet"], color:"#d94a6a"},
 ];
 
-const CATS = ["Alle","Brandy","Amari","Vermouth","Gin","Rum","Whiskey","Tequila","Vodka","Triple Sec","Likeuren","Bubbels","Mocktail"];
-const DRANKKAST_CATS = CATS.filter(c=>c!=="Alle" && c!=="Mocktail").concat("Overige");
+const CATS = ["Alle","Brandy","Amari","Vermouth","Gin","Rum","Whiskey","Tequila","Vodka","Triple Sec","Likeuren","Bubbels"];
+const DRANKKAST_CATS = CATS.filter(c=>c!=="Alle").concat("Overige");
 
 // Herkent welke spirit-categorieën in een cocktail zitten op basis van de ingrediëntnamen.
 const SPIRIT_KEYWORDS = {
