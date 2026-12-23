@@ -897,7 +897,7 @@ let cocktails = [];
 let activeFilters = new Set();
 let activeFlavors = new Set();
 let activeMoments = new Set();
-const MOMENTS = ["Alle","Aperitief","Digestief","Slaapmutsje","Tiki","Zomers","Klassiekers","Huisfavorieten","Alcoholvrij"];
+const MOMENTS = ["Alle","Aperitief","Digestief","Tiki","Zomers","Klassiekers","Huisfavorieten","Alcoholvrij"];
 const FLAVORS = ["Alle","zoet","zuur","bitter","fruitig","sterk","fris"];
 
 const SEED = [
@@ -916,7 +916,7 @@ const SEED = [
   {name:"Daiquiri", category:"Rum", moments:["Zomers","Klassiekers"], desc:"Simpel en perfect: fris, zuur en precies zoet genoeg — meer heeft het niet nodig.",
     specs:[{i:"Witte rum",a:"60 ml"},{i:"Limoensap",a:"22.5 ml"},{i:"Suikersiroop",a:"22.5 ml"}], meta:"Coupeglas", image:"", flavors:["zuur","zoet","fris"], color:"#f5f0d9"},
   
-  {name:"Old Fashioned", category:"Whiskey", moments:["Slaapmutsje","Klassiekers"], desc:"Puur, licht zoet en tijdloos — whiskey zoals het hoort.",
+  {name:"Old Fashioned", category:"Whiskey", moments:["Digestief","Klassiekers"], desc:"Puur, licht zoet en tijdloos — whiskey zoals het hoort.",
     specs:[{i:"Bourbon/rye",a:"60 ml"},{i:"Suikerklontje",a:"1"},{i:"Angostura bitter",a:"2 dashes"},{i:"Water",a:"scheutje"}], meta:"Tumbler, sinaasappelschil", image:"", flavors:["sterk","zoet","bitter"], color:"#a9601f"},
   
   {name:"Whiskey Sour", category:"Whiskey", moments:["Klassiekers"], desc:"Zuur, zoet en romig — met of zonder eiwit.",
@@ -925,7 +925,7 @@ const SEED = [
   {name:"New York Sour", category:"Whiskey", desc:"Een Whiskey Sour met een laagje rode wijn voor extra fruit en diepte.",
     specs:[{i:"Bourbon",a:"60 ml"},{i:"Citroensap",a:"22.5 ml"},{i:"Suikersiroop",a:"22.5 ml"},{i:"Eiwit",a:"1 (optioneel)"}, {i:"Rode wijn",a:"15 ml"}], meta:"Tumbler", image:"", flavors:["zuur","zoet","fruitig"], color:"#dba43e", float:"#7b1f33"},
   
-  {name:"Manhattan", category:"Whiskey", moments:["Slaapmutsje","Klassiekers"], desc:"Rijk, kruidig en volwassen — New Yorks antwoord op de martini.",
+  {name:"Manhattan", category:"Whiskey", moments:["Digestief","Klassiekers"], desc:"Rijk, kruidig en volwassen — New Yorks antwoord op de martini.",
     specs:[{i:"Rye whiskey",a:"60 ml"},{i:"Rode vermouth",a:"30 ml"},{i:"Angostura bitter",a:"2 dashes"}], meta:"Coupeglas, cocktailkers", image:"", flavors:["sterk","bitter","zoet"], color:"#7b2d26"},
   
   {name:"Margarita", category:"Tequila", moments:["Zomers","Klassiekers","Huisfavorieten"], desc:"Zilt, zuur en zonnig — de tequila-klassieker bij uitstek.",
@@ -981,10 +981,10 @@ const SEED = [
   {name:"Earl Grey Mar-tea-ni", category:"Gin", desc:"Geurig, zijdezacht en zoetzuur — een knipoog naar de Martini, met thee.",
     specs:[{i:"Earl Grey infused Gin",a:"45 ml"},{i:"Citroensap",a:"22.5 ml"},{i:"Suikersiroop",a:"30 ml"},{i:"Eiwit",a:""}], meta:"Martini glass, sinaasappelschil", image:"", flavors:["zoet","zuur"], color:"#e0983f"},
 
-  {name:"Black Russian", category:"Vodka", moments:["Slaapmutsje","Digestief"], desc:"Simpel, sterk en licht zoet — op ijs en zonder poespas.",
+  {name:"Black Russian", category:"Vodka", moments:["Digestief"], desc:"Simpel, sterk en licht zoet — op ijs en zonder poespas.",
     specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["sterk","zoet"], color:"#401a03"},
 
-  {name:"White Russian", category:"Vodka", moments:["Slaapmutsje","Digestief"], desc:"Een Black Russian met room — romig, zoet en verraderlijk sterk.",
+  {name:"White Russian", category:"Vodka", moments:["Digestief"], desc:"Een Black Russian met room — romig, zoet en verraderlijk sterk.",
     specs:[{i:"Vodka",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"},{i:"Volle Room",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["zoet","sterk"], color:"#241005", foam:true},
 
   {name:"Italian Gin & Tonic", category:"Gin", moments:["Aperitief","Zomers"], desc:"Het huwelijk van een Negroni en een G&T.",
@@ -1014,7 +1014,7 @@ const SEED = [
   {name:"Kamikaze", category:"Vodka", desc:"In gelijke delen — scherp, zuur en gevaarlijk gemakkelijk.",
     specs:[{i:"Vodka",a:"30 ml"},{i:"Triple Sec",a:"30 ml"},{i:"Limoensap",a:"30 ml"}], meta:"Rocks glass, lime wheel", image:"", flavors:["zuur","sterk"], color:"#d5ed78"},
 
-  {name:"Between The Sheets", category:"Rum", moments:["Slaapmutsje","Digestief"], desc:"Zoetzuur, stevig en verraderlijk soepel.",
+  {name:"Between The Sheets", category:"Rum", moments:["Digestief"], desc:"Zoetzuur, stevig en verraderlijk soepel.",
     specs:[{i:"Lichte Rum",a:"30 ml"},{i:"Cognac",a:"30 ml"},{i:"Triple Sec",a:"30 ml"},{i:"Citroensap",a:"20 ml"}], meta:"Martini glass", image:"", flavors:["zuur","zoet","sterk"], color:"#d5ed78"},
 
   {name:"Beachcomber", category:"Rum", moments:["Zomers"], desc:"Een lichte, fruitige rumsour — fris, citrusachtig, met een subtiele kers-amandeltoets.",
@@ -1026,13 +1026,13 @@ const SEED = [
   {name:"Hemingway Daiquiri", category:"Rum", moments:["Zomers"], desc:"Een droge, frisse daiquiri — minder zoet dan de klassieker, met een bittere citrustoets.",
     specs:[{i:"Witte rum",a:"60 ml"},{i:"Maraschino Likeur",a:"15 ml"},{i:"Limoensap",a:"22.5 ml"},{i:"Pompelmoessap",a:"15 ml"}], meta:"Coupeglas", image:"", flavors:["zuur","fris","fruitig"], color:"#f6e1a7"},
 
-  {name:"Boulevardier", category:"Whiskey", moments:["Slaapmutsje"], desc:"De whiskeyversie van de Negroni — bitter, warm en rijk.",
+  {name:"Boulevardier", category:"Whiskey", moments:["Digestief"], desc:"De whiskeyversie van de Negroni — bitter, warm en rijk.",
     specs:[{i:"Bourbon",a:"45 ml"},{i:"Rode vermouth",a:"30 ml"},{i:"Campari",a:"30 ml"}], meta:"Rocksglass", image:"", flavors:["sterk","bitter"], color:"#7b2d26"},
 
   {name:"Kentucky Mule", category:"Whiskey", moments:["Zomers"], desc:"Een Moscow Mule met bourbon — gember en limoen met een rondere, zoetere afdronk.",
     specs:[{i:"Bourbon",a:"60 ml"},{i:"Gemberbier",a:"120 ml"},{i:"Limoensap",a:"15 ml"}], meta:"Koperen beker, muntblaadje", image:"", flavors:["fris","zoet"], color:"#e8c468"},
 
-  {name:"Brave Bull", category:"Tequila", moments:["Slaapmutsje","Digestief"], desc:"Een Mexicaanse Black Russian: tequila in plaats van vodka.",
+  {name:"Brave Bull", category:"Tequila", moments:["Digestief"], desc:"Een Mexicaanse Black Russian: tequila in plaats van vodka.",
     specs:[{i:"Tequila",a:"60 ml"},{i:"Koffielikeur",a:"30 ml"}], meta:"Rocks glass", image:"", flavors:["sterk","zoet"], color:"#401a03"},
 
   {name:"The Vatican", category:"Gin", moments:["Huisfavorieten"], desc:"Kruidig, zoetzuur en zijdezacht — met een druppel wijwater als finishing touch.",
