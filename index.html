@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png?v=2">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>h-bar — Menukaart</title>
@@ -752,19 +752,12 @@
     transform:rotate(20deg);
   }
 
-  /* h-streep (gereduceerde constante van Planck): rechtopstaande h uit hetzelfde lettertype + eigen streepje */
-  .hb{position:relative; display:inline-block; line-height:1; text-transform:none; font-style:normal;}
-  .hb::after{
-    content:"";
-    position:absolute;
-    left:-0.02em; top:0.22em;
-    width:0.4em; height:0.075em;
-    background:currentColor;
-    transform:rotate(-18deg);
-    }
-  .logo-badge .hb::after, .brand-badge .hb::after{top:0.17em;
-  }
 
+  /* logo: ħbar in Bodoni Moda italic (SIL Open Font License), enkel de gebruikte letters */
+  @font-face{font-family:'HbarLogo'; font-style:italic; font-weight:600; unicode-range:U+0061-0072; src:url(data:font/woff2;base64,d09GMgABAAAAAAQMABAAAAAAB4AAAAOvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgRAcKgZgP1NUQVRWADwRCAqDHIMoATYCJAMQCwoABCAFhEgHIAwHG2oGKK4GbGMq9EVYEmmLQTHUyCGB+UKoX0ZQrf3bs3fvfaAAKyIsTwoQLQDKsCOwUYQSfSouVXf/a+1EZeIpJppX5t0NK/YXawuRWKmE4o35H5f/JuMIDUJyAhnKQmFTqIt7SwCq4ywEZ6/I7r8/lf8FJMFw8pJtFpOx2/KY52OCzGna8hwagWIFSrUFqLVduHjDmB2ZpH8nyePvJlALSELIhEC13pZ4Jk5mi0Fi5bxWLyjxQVHwLA7EikXNXhDCIuUSP1RKulbS3xKvNAEjO5Q0SlahdCaVUtRZy8IN8nxxmsVPqVl+XnT6N7fr6Yn+qSi7GhuXbSzJAo55zMpX/0MnMhBcIDtb+o62NlRZKUMz/Ug9edasbemG5GxZYm+FZGLZRoMbUpKUNdHghqhVgxBE8yTnEhJREiDBDsRL+HRF5cqQzGe29ebJguJqQQBZ9d/ZAHJQiTIO4wdX0J5va9o0pSgga970azifPv1F3z58cO19D+LmwBvf7Xx8Vr3/fdy190M0eqGlDEWhW0+CveemyE+fbgep/oqPNztCom7rtZeaeX0krqo/0fURiAan5r45XjVZNxKD933m/cNXw2Inns8WN0g+j9y/s1pOElDyO9jI5LnJpb05TWsDGRz21nCFI4StvP0jVLzkv3NPlVQ4QzjOPz3gQPl3LBGHT44pTU5fnliuni3+/qh77Y2Nivht2pFWx+kptavLm3UzXjJ4aSoYomnb08hxox8XugwkjC0H185EoNwy9SzlvOD2RImW19bJWYxB5EpekJvTynpSjjZRqMMLLy9tkn9cuPFqIaj7WXehsC3879nRvGg+9PJgTzXp5mOpYi4OSeUjYQwSFEqjIGFUaJ2+4nl6mJkrGaWtQbdTVOCCQIqpHzbty9ZFjvxXmVW8hm+nDrvwu8WFAIrzrdJ3SVkCwXHi+T2zszk5++M35/8z92zPF5jL/gzMmgE3cmN5QcCxWqdlIq/CEwwILbxDUustZIb6h1zHSICSNoGky9qHWBaZ2tgMuVYxDCW13kKtyjjvr7lUbJpAo3tiIgNDDJgw9kXBlY2waINGJFEVWdjxPg44Y9LcQcL6/nU2ZkhjsoAWdx+jsywYNWqAYv5svBECjWIUUYmQhTHZzFcSngz1MU90aLTMMO1q0X1Mf1JGBBNGjBkzbRFhOsDisnX39KWp1rXB+A3sGqBwGCS2mpK+hVvPnNIxLsWRQeUzNG7cr7yEFMR+mkzkpfhLcVF/KH8QhXv5IQAAAA==) format('woff2');}
+  @font-face{font-family:'HbarLogo'; font-style:italic; font-weight:600; unicode-range:U+0127; src:url(data:font/woff2;base64,d09GMgABAAAAAAMgAA8AAAAABigAAALIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG24cKgZgP1NUQVRWADQRCAqBIIE1ATYCJAMICwYABCAFhEgHIAwHGy8FKB6D424p/6O1dfMxEPWvRyzxPLb277mz8xkVYQniUZJRZcdGEgr7ZMkIovgf39Q13R/t6l8OYo7kbFbMnIga/ujVSyVUlMsYcMFAPsj2xDVBvvjtPVr8z9+0yqIGXudVJAN9WjbV+QR3PqDdwHTAMvOWGnskus+sTGZm6gmCfnsl0jiRXVgJJlfaqBTsaEHbgjEbIZeJUgp6aJiqMKNXMclkngtUCREGIkdKWuOr4AK13iu1oE3XZL1sv3go8jgpz4UXXxBXKy/OH8NwfOLT+/rfd+bLNRgINI+7PmOBpoheDSZpYofGdbmqB2lxs3yKNOUibRMjbUW3cS4QZNAAImSq1AKIQroEFLzNEFPLAlDLQ9Zbdd///5eASKtmyoOBSg4OARcUvaqp3Zt3kalbN0BDtyQzb9HwK8eGd++uDWa+AK00eDfCcPbrm8rGtS0YkuH3mqj979Fbu+fNeAdFrtqxd9s+I/ban/stz9YVploc8Nkd21JT4biPr7BFcc68w5221lU5T1su5LP9FenVDaVWE3YVa/o2h/W8FhOkownLjcFs2xKbBgBByZn/T4NIi2ni396m5wP8fmG2AMBuJdcH7Ns/tUb7s6JbAeFHXu1YEH5Dmj/sAr6g1I6eDLGHUByiCQL7Bj2kKbUP74FCxLTnRDHoE9E47itRrcSG6DKfeLzbUioFaQzmBlHNZoToMugTMag3Tx+bYpYTGWTkuikJ8PBRWLjQ9X9ilfgILJ0Mh4yUAFZEhqMNVkpJRohgUFgaFsUno6SC+eKjKDmVeCFC8AhQfKx2wRgyEiEEpDgIFUqJxaAE2okRQahuckRImkH8sn0+D9VGTIARLlioUFESCFD+sIRrhbuCWkOlq41xNVLVFJh9LLDZkEIN8vS4hLyyyVhM7FvagwgTdi6tQEgI6G1iHJq0f2ifC4fi11GPd7TmAQA=) format('woff2');}
+  .logo-font{font-family:'HbarLogo','Bodoni Moda',Didot,serif; font-style:italic; font-weight:600; text-transform:none; letter-spacing:0;}
+  .logo-badge .logo-font, .brand-badge .logo-font{font-size:1.35em; line-height:1;}
 </style>
 </head>
 <body>
@@ -778,11 +771,11 @@
     </svg>
   </button>
 
-  <div class="logo-badge" aria-hidden="true"><span class="hb">h</span></div>
+  <div class="logo-badge" aria-hidden="true"><span class="logo-font">ħ</span></div>
 
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <nav class="drawer" id="drawer">
-    <div class="drawer-title"><span class="hb">h</span>bar</div>
+    <div class="drawer-title"><span class="logo-font">ħbar</span></div>
     <button class="drawer-link active" data-view="menu">Menu</button>
     <button class="drawer-link" data-view="drankkast">Onze drankkast</button>
     <button class="drawer-link" data-view="fotos">Foto's</button>
@@ -794,7 +787,7 @@
     <header>
       <div class="title-row">
         <span class="title-line"></span>
-        <h1><span class="hb">h</span>bar</h1>
+        <h1><span class="logo-font">ħbar</span></h1>
         <span class="title-line"></span>
       </div>
       <div class="sub">Wat Juul voor u kan maken</div>
