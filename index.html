@@ -674,6 +674,10 @@
     font-family: ui-sans-serif, system-ui, sans-serif;
   }
   .graaf-info[hidden]{display:none;}
+  /* Schuift van onderaan in beeld. */
+  .graaf-info:not([hidden]){animation:graafInfoIn 0.28s cubic-bezier(0.2,0.8,0.2,1);}
+  @keyframes graafInfoIn{from{transform:translateY(calc(100% + 8px)); opacity:0;}}
+  @media (prefers-reduced-motion:reduce){.graaf-info:not([hidden]){animation:none;}}
   .g-head{display:flex; align-items:center; gap:10px; padding-right:24px;}
   .g-head h3{flex:1; margin:0; font-family:'Fraunces', serif; font-size:1.15rem;}
   .g-close{position:absolute; top:4px; right:6px; border:none; background:none; font-size:1.3rem; color:#6b5c46; cursor:pointer;}
