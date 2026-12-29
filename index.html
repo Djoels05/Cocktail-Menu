@@ -651,6 +651,8 @@
   #graafSvg.dimming .g-node:not(.on){opacity:0.18;}
   #graafSvg.dimming .g-edge:not(.on){opacity:0.1;}
   .g-edge.on{stroke:var(--brass-bright); stroke-opacity:0.95;}
+  /* Uitgeschakelde filterbollen blijven goed zichtbaar, je kunt ze nog aanzetten. */
+  #graafSvg.dimming .g-hub:not(.on){opacity:0.55;}
 
   .graaf-zoom{position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:6px;}
   .graaf-zoom button{
@@ -1673,6 +1675,6 @@ loadData();
 renderDrankkast();
 renderPhotos();
 </script>
-<script src="graaf.js?v=1"></script>
+<script src="graaf.js?v=2"></script>
 </body>
 </html>

@@ -17,7 +17,9 @@
 
   let mode = 'familie';
   let nodes = [], edges = [];
-  let selected = null;              // id van de aangetikte knoop
+  let selected = null;              // id van de aangetikte cocktail
+  const picked = new Set();         // aangezette filterbollen
+  let baseNote = '';
   let alpha = 0, frame = null;
   let cam = { x:0, y:0, k:1 }, autoFit = true;
   let openGroup = null, openValue = null;   // boom
@@ -195,6 +197,7 @@
 
   /* ---------- Tekenen ---------- */
   function draw(){
+    baseNote = note.textContent;
     edgeLayer.textContent = ''; nodeLayer.textContent = '';
     edges.forEach(e=>{
       e.el = make(e.curve ? 'path' : 'line', { class:'g-edge', 'stroke-width':e.w });
@@ -362,29 +365,55 @@
   }
 
   /* ---------- Selectie en infokaart ---------- */
+  // Zelfde logica als de filters in het menu: bij Categorie volstaat één van de
+  // aangezette bollen, bij Type Drank en Smaak moet een cocktail ze allemaal hebben.
+  function matches(){
+    const group = GROUPS[mode];
+    const values = nodes.filter(n=>picked.has(n.id)).map(n=>n.value);
+    const test = mode==='categorie' ? 'some' : 'every';
+    return nodes.filter(n=> n.type==='cocktail' && values[test](v=>group.has(cocktails[n.i]).includes(v)));
+  }
+
   function highlight(){
     const on = new Set();
+    let lit = () => false;            // welke lijnen oplichten
     if(selected){
       on.add(selected);
       edges.forEach(e=>{
         if(e.a.id===selected) on.add(e.b.id);
         if(e.b.id===selected) on.add(e.a.id);
       });
+      lit = e => e.a.id===selected || e.b.id===selected;
+    } else if(picked.size){
+      picked.forEach(id=>on.add(id));
+      matches().forEach(n=>on.add(n.id));
+      lit = e => picked.has(e.b.id) && on.has(e.a.id);
     }
-    const dim = selected && mode!=='boom' && nodes.some(n=>n.id===selected);
-    svg.classList.toggle('dimming', !!dim);
+    const dim = mode!=='boom' && (picked.size>0 || nodes.some(n=>n.id===selected));
+    svg.classList.toggle('dimming', dim);
     nodes.forEach(n=>{
       n.el.classList.toggle('on', on.has(n.id));
-      n.el.classList.toggle('sel', n.id===selected);
+      n.el.classList.toggle('sel', n.id===selected || picked.has(n.id));
+      if(n.type==='hub') n.el.setAttribute('aria-pressed', picked.has(n.id));
     });
-    edges.forEach(e=> e.el.classList.toggle('on', e.a.id===selected || e.b.id===selected));
+    edges.forEach(e=> e.el.classList.toggle('on', lit(e)));
+
+    if(picked.size){
+      const names = nodes.filter(n=>picked.has(n.id)).map(n=>n.value);
+      const count = matches().length;
+      note.textContent = names.join(mode==='categorie' ? ' of ' : ' + ') + ': '
+        + (count ? `${count} ${count===1?'cocktail':'cocktails'}` : 'geen cocktails')
+        + '. Tik naast de bollen om alles uit te zetten.';
+    } else {
+      note.textContent = baseNote;
+    }
   }
 
   function select(id){
     selected = id;
     highlight();
     const n = nodes.find(n=>n.id===id);
-    if(!n || n.type!=='cocktail'){ info.hidden = true; return; }
+    if(!n){ info.hidden = true; return; }
     showInfo(n.i);
     if(mode !== 'boom') focusOn(n);
   }
@@ -419,7 +448,12 @@
   }
 
   function tap(n){
-    if(!n){ select(null); return; }
+    if(!n){
+      // Eerst het kaartje sluiten, een tweede tik zet de bollen uit.
+      if(info.hidden) picked.clear();
+      select(null);
+      return;
+    }
     if(n.type === 'branch'){
       openGroup = openGroup===n.key ? null : n.key;
       openValue = null;
@@ -430,6 +464,9 @@
     } else if(n.type === 'root'){
       openGroup = openValue = null;
       rebuild();
+    } else if(n.type === 'hub'){
+      if(!picked.delete(n.id)) picked.add(n.id);
+      select(null);
     } else {
       select(selected===n.id ? null : n.id);
     }
@@ -512,6 +549,7 @@
   /* ---------- Weergave wisselen ---------- */
   function rebuild(){
     selected = null;
+    picked.clear();
     info.hidden = true;
     autoFit = true;
     if(mode === 'boom') buildTree(); else buildWeb();
