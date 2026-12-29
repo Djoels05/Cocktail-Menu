@@ -607,6 +607,88 @@
     opacity:0.7;
   }
 
+  /* ---------- Cocktailweb ---------- */
+  .graaf-modes{justify-content:center; padding-top:0;}
+  #view-graaf .page-header{margin-bottom:20px;}
+  .graaf-note{text-align:center; font-size:0.72rem; color:var(--brass); margin:12px 0; min-height:2.4em;}
+  .graaf-box{
+    position:relative;
+    height:72vh; height:72svh;
+    min-height:420px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:rgba(0,0,0,0.18);
+    overflow:hidden;
+  }
+  #graafSvg{
+    width:100%; height:100%; display:block;
+    touch-action:none; cursor:grab;
+    user-select:none; -webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    --lab:11px;
+  }
+  .g-edge{fill:none; stroke:var(--brass); stroke-opacity:0.45; stroke-linecap:round;}
+  .g-node{cursor:pointer; outline:none;}
+  .g-node circle{fill:var(--parchment); stroke:var(--brass); stroke-width:2;}
+  .g-node text{
+    fill:var(--parchment); text-anchor:middle; font-size:11px;
+    font-family:ui-sans-serif, system-ui, sans-serif;
+    paint-order:stroke; stroke:var(--green-deep); stroke-width:3px; stroke-linejoin:round;
+  }
+  .g-cocktail text.side{text-anchor:start; font-size:13px;}
+  #graafSvg.far .g-cocktail text:not(.side){display:none;}
+  #graafSvg .g-cocktail.on text:not(.side){display:inline; font-size:var(--lab); font-weight:600;}
+  .g-node.sel circle, .g-node:focus-visible circle, .g-node:focus-visible rect{stroke:var(--brass-bright); stroke-width:4;}
+  .g-hub circle{fill:var(--burgundy); stroke:var(--brass-bright);}
+  .g-hub text, .g-branch text, .g-value text{stroke:none; font-weight:600; text-transform:capitalize;}
+  .g-branch rect, .g-value rect{fill:var(--green-mid); stroke:var(--brass); stroke-width:1.5;}
+  .g-branch.open rect{fill:var(--brass);}
+  .g-branch.open text{fill:var(--green-deep);}
+  .g-value.open rect{fill:var(--burgundy); stroke:var(--brass-bright);}
+  .g-root circle{fill:var(--green-mid); stroke:var(--brass-bright);}
+  .g-node.g-root text{fill:var(--brass-bright); stroke:none; font-family:'HbarLogo',serif; font-style:italic; font-weight:600; font-size:30px;}
+  .g-node, .g-edge{transition:opacity 0.2s;}
+  #graafSvg.dimming .g-node:not(.on){opacity:0.18;}
+  #graafSvg.dimming .g-edge:not(.on){opacity:0.1;}
+  .g-edge.on{stroke:var(--brass-bright); stroke-opacity:0.95;}
+
+  .graaf-zoom{position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:6px;}
+  .graaf-zoom button{
+    width:34px; height:34px; border-radius:4px;
+    background:var(--green-mid); border:1px solid var(--line); color:var(--parchment);
+    font-family:inherit; font-size:1.1rem; cursor:pointer;
+  }
+  .graaf-info{
+    position:absolute; left:8px; right:8px; bottom:8px;
+    max-width:420px; max-height:58%; overflow-y:auto;
+    margin:0 auto;
+    background:var(--parchment); color:var(--ink);
+    border-radius:4px; padding:12px 14px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.5);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .graaf-info[hidden]{display:none;}
+  .g-head{display:flex; align-items:center; gap:10px; padding-right:24px;}
+  .g-head h3{flex:1; margin:0; font-family:'Fraunces', serif; font-size:1.15rem;}
+  .g-close{position:absolute; top:4px; right:6px; border:none; background:none; font-size:1.3rem; color:#6b5c46; cursor:pointer;}
+  .g-order{
+    width:30px; height:30px; flex-shrink:0; border-radius:5px;
+    border:1px solid var(--burgundy); background:var(--burgundy); color:var(--parchment);
+    font-size:1.2rem; line-height:1; cursor:pointer;
+  }
+  .g-order.ordered{background:var(--brass); border-color:var(--brass); color:var(--green-deep);}
+  .graaf-info p{margin:6px 0; font-size:0.8rem; color:#4a3f30; line-height:1.4;}
+  .g-ings{font-size:0.74rem; color:var(--burgundy); line-height:1.5;}
+  .g-sub{margin:10px 0 6px; font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; color:#6b5c46;}
+  .g-rels{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .g-rel{
+    display:flex; flex-direction:column; text-align:left; gap:2px;
+    padding:6px 8px; cursor:pointer; border-radius:4px;
+    background:rgba(122,46,46,0.07); border:1px solid rgba(122,46,46,0.25);
+    font-family:inherit; color:var(--ink); font-size:0.76rem;
+  }
+  .g-rel span{font-size:0.66rem; color:#6b5c46;}
+
   /* ---------- Drankkast page ---------- */
   .drankkast-grid{
     display:grid;
@@ -777,6 +859,7 @@
   <nav class="drawer" id="drawer">
     <div class="drawer-title"><span class="logo-font">ħbar</span></div>
     <button class="drawer-link active" data-view="menu">Menu</button>
+    <button class="drawer-link" data-view="graaf">Cocktailweb</button>
     <button class="drawer-link" data-view="drankkast">Onze drankkast</button>
     <button class="drawer-link" data-view="fotos">Foto's</button>
     <a class="drawer-link" href="zakelijk/">Meer &#8599;</a>
@@ -846,6 +929,31 @@
     <div class="status" id="status">geladen…</div>
   </section>
 
+
+  <!-- ============ COCKTAILWEB VIEW ============ -->
+  <section class="view" id="view-graaf">
+    <div class="page-header">
+      <h2>Cocktailweb</h2>
+      <div class="sub">Van het ene glas naar het andere</div>
+    </div>
+    <div class="filters graaf-modes" id="graafModes">
+      <button class="chip active" type="button" data-mode="familie">Familie</button>
+      <button class="chip" type="button" data-mode="drank">Drank</button>
+      <button class="chip" type="button" data-mode="smaak">Smaak</button>
+      <button class="chip" type="button" data-mode="categorie">Categorie</button>
+      <button class="chip" type="button" data-mode="boom">Boom</button>
+    </div>
+    <div class="graaf-note" id="graafNote"></div>
+    <div class="graaf-box" id="graafBox">
+      <svg id="graafSvg" aria-label="Graaf van alle cocktails"></svg>
+      <div class="graaf-zoom">
+        <button type="button" id="graafIn" aria-label="Inzoomen">+</button>
+        <button type="button" id="graafOut" aria-label="Uitzoomen">−</button>
+        <button type="button" id="graafFit" aria-label="Alles tonen">⤢</button>
+      </div>
+      <div class="graaf-info" id="graafInfo" hidden></div>
+    </div>
+  </section>
 
   <!-- ============ DRANKKAST VIEW ============ -->
   <section class="view" id="view-drankkast">
@@ -1565,5 +1673,6 @@ loadData();
 renderDrankkast();
 renderPhotos();
 </script>
+<script src="graaf.js?v=1"></script>
 </body>
 </html>
