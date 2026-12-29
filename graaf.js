@@ -138,15 +138,20 @@
 
   // Het uitrekenen duurt even, dus bewaren we het resultaat tot de cocktaillijst verandert.
   function remembered(n, links, aspect){
-    const stamp = JSON.stringify([n, aspect, links.map(([i,j,s])=>[i, j, +s.toFixed(3)])]);
-    const key = 'hbar-graaf-' + (aspect > 1 ? 'hoog-' : 'breed-') + n;
+    // Korte vingerafdruk van de lijnen: verandert die, dan klopt een bewaarde indeling niet meer.
+    const text = JSON.stringify([n, aspect, links.map(([i,j,s])=>[i, j, +s.toFixed(3)])]);
+    let h = 0;
+    for(let i=0;i<text.length;i++) h = (Math.imul(h, 31) + text.charCodeAt(i)) | 0;
+    const stamp = n + '-' + aspect + '-' + (h>>>0).toString(36);
+    if(window.INDELING && INDELING[stamp]) return INDELING[stamp];
+    const key = 'hbar-zeshoek-' + (aspect > 1 ? 'hoog-' : 'breed-') + n;
     try{
       const old = JSON.parse(localStorage.getItem(key));
-      if(old && old.stamp === stamp) return old.places;
+      if(old && old.stamp === stamp) return old.layout;
     }catch(e){}
-    const places = ontwar(n, links, aspect);
-    try{ localStorage.setItem(key, JSON.stringify({ stamp, places })); }catch(e){}
-    return places;
+    const layout = ontwar(n, links, aspect);
+    try{ localStorage.setItem(key, JSON.stringify({ stamp, layout })); }catch(e){}
+    return layout;
   }
 
   // Vaste plaatsen voor de familiegraaf; de alcoholvrije komt er als geheel onder.
@@ -154,27 +159,31 @@
     const tall = box.clientHeight > box.clientWidth;
     const key = tall ? 'hoog' : 'breed';
     if(layouts[key]) return layouts[key];
-    const places = [];
+    const places = [], lines = [];
     let floor = null;
     [false, true].forEach(mock=>{
       const ids = cocktails.map((_, i)=>i).filter(i=>isMocktail(cocktails[i])===mock);
       if(!ids.length) return;
-      const links = family.pairs.filter(([i])=> ids.includes(i)).map(([i,j,s])=>[ids.indexOf(i), ids.indexOf(j), s]);
+      const pairs = family.pairs.filter(([i])=> ids.includes(i));
+      const links = pairs.map(([i,j,s])=>[ids.indexOf(i), ids.indexOf(j), s]);
       const found = remembered(ids.length, links, tall ? 1.6 : 0.65);
-      const shift = floor===null ? 0 : floor + 150 - Math.min(...found.map(p=>p.y));
-      found.forEach((p, n)=> places[ids[n]] = { x:p.x, y:p.y+shift });
+      const shift = floor===null ? 0 : floor + 150 - Math.min(...found.places.map(p=>p.y));
+      found.places.forEach((p, n)=> places[ids[n]] = { x:p.x, y:p.y+shift });
+      found.routes.forEach((route, e)=>{
+        if(route) lines.push({ pair:pairs[e], bends:route.map(p=>({ x:p.x, y:p.y+shift })) });
+      });
       floor = Math.max(...ids.map(i=>places[i].y));
     });
-    return layouts[key] = places;
+    return layouts[key] = { places, lines };
   }
 
   function buildWeb(){
     nodes = []; edges = [];
     if(mode === 'familie'){
-      const places = familyPlaces();
+      const { places, lines } = familyPlaces();
       nodes = cocktails.map((c, i)=> Object.assign(cocktailNode(c, i),
         { mock:isMocktail(c), tx:places[i].x, ty:places[i].y }));
-      edges = family.pairs.map(([i,j,s])=>({ a:nodes[i], b:nodes[j], w: 0.8 + 4*s }));
+      edges = lines.map(({ pair:[i,j,s], bends })=>({ a:nodes[i], b:nodes[j], bends, w: 1.2 + 3.5*s }));
       note.textContent = 'Hoe dikker de lijn, hoe meer twee cocktails op elkaar lijken. Tik op een glas.';
       return;
     }
@@ -239,7 +248,7 @@
     baseNote = note.textContent;
     edgeLayer.textContent = ''; nodeLayer.textContent = '';
     edges.forEach(e=>{
-      e.el = make(e.curve ? 'path' : 'line', { class:'g-edge', 'stroke-width':e.w });
+      e.el = make(e.curve || e.bends?.length ? 'path' : 'line', { class:'g-edge', 'stroke-width':e.w });
       edgeLayer.appendChild(e.el);
     });
     nodes.forEach(n=>{
@@ -289,6 +298,8 @@
       if(e.curve){
         const mx = (a.x+b.x)/2;
         e.el.setAttribute('d', `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`);
+      } else if(e.bends?.length){
+        e.el.setAttribute('d', 'M' + [a, ...e.bends, b].map(p=>p.x+','+p.y).join(' L'));
       } else {
         e.el.setAttribute('x1', a.x); e.el.setAttribute('y1', a.y);
         e.el.setAttribute('x2', b.x); e.el.setAttribute('y2', b.y);
@@ -559,12 +570,10 @@
     drag.moved = true;
     autoFit = false;
     pointers.set(e.pointerId, p);
-    if(drag.hit && mode!=='boom'){
+    if(drag.hit && !fixedLayout()){
       drag.node = drag.hit;
       drag.node.x = (p.x-cam.x)/cam.k;
       drag.node.y = (p.y-cam.y)/cam.k;
-      // In de familiegraaf blijft een versleepte knoop liggen waar je hem neerzet.
-      if(mode==='familie'){ drag.node.tx = drag.node.x; drag.node.ty = drag.node.y; place(); }
       wake(0.3);
     } else {
       cam.x += p.x-old.x; cam.y += p.y-old.y;
