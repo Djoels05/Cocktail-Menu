@@ -25,6 +25,8 @@
   let openGroup = null, openValue = null;   // boom
   const saved = new Map();          // posities onthouden tussen weergaven
   let family = null;                // verwantschap, één keer berekend
+  const layouts = {};               // familie-indeling per schermvorm
+  const fixedLayout = ()=> mode==='familie' || mode==='boom';
 
   function make(tag, attrs){
     const el = document.createElementNS(NS, tag);
@@ -134,13 +136,45 @@
     return { x: d*Math.cos(a), y: d*Math.sin(a) };
   }
 
+  // Het uitrekenen duurt even, dus bewaren we het resultaat tot de cocktaillijst verandert.
+  function remembered(n, links, aspect){
+    const stamp = JSON.stringify([n, aspect, links.map(([i,j,s])=>[i, j, +s.toFixed(3)])]);
+    const key = 'hbar-graaf-' + (aspect > 1 ? 'hoog-' : 'breed-') + n;
+    try{
+      const old = JSON.parse(localStorage.getItem(key));
+      if(old && old.stamp === stamp) return old.places;
+    }catch(e){}
+    const places = ontwar(n, links, aspect);
+    try{ localStorage.setItem(key, JSON.stringify({ stamp, places })); }catch(e){}
+    return places;
+  }
+
+  // Vaste plaatsen voor de familiegraaf; de alcoholvrije komt er als geheel onder.
+  function familyPlaces(){
+    const tall = box.clientHeight > box.clientWidth;
+    const key = tall ? 'hoog' : 'breed';
+    if(layouts[key]) return layouts[key];
+    const places = [];
+    let floor = null;
+    [false, true].forEach(mock=>{
+      const ids = cocktails.map((_, i)=>i).filter(i=>isMocktail(cocktails[i])===mock);
+      if(!ids.length) return;
+      const links = family.pairs.filter(([i])=> ids.includes(i)).map(([i,j,s])=>[ids.indexOf(i), ids.indexOf(j), s]);
+      const found = remembered(ids.length, links, tall ? 1.6 : 0.65);
+      const shift = floor===null ? 0 : floor + 150 - Math.min(...found.map(p=>p.y));
+      found.forEach((p, n)=> places[ids[n]] = { x:p.x, y:p.y+shift });
+      floor = Math.max(...ids.map(i=>places[i].y));
+    });
+    return layouts[key] = places;
+  }
+
   function buildWeb(){
     nodes = []; edges = [];
     if(mode === 'familie'){
-      nodes = cocktails.map((c, i)=> Object.assign(cocktailNode(c, i), { mock:isMocktail(c) }));
-      edges = family.pairs.map(([i,j,s])=>({
-        a:nodes[i], b:nodes[j], len: 55 + 70*(1-s), k: 0.04 + 0.2*s, w: 0.8 + 4*s
-      }));
+      const places = familyPlaces();
+      nodes = cocktails.map((c, i)=> Object.assign(cocktailNode(c, i),
+        { mock:isMocktail(c), tx:places[i].x, ty:places[i].y }));
+      edges = family.pairs.map(([i,j,s])=>({ a:nodes[i], b:nodes[j], w: 0.8 + 4*s }));
       note.textContent = 'Hoe dikker de lijn, hoe meer twee cocktails op elkaar lijken. Tik op een glas.';
       return;
     }
@@ -273,7 +307,7 @@
 
   /* ---------- Krachtsimulatie ---------- */
   function step(){
-    if(mode === 'boom'){
+    if(fixedLayout()){
       nodes.forEach(n=>{ if(n !== drag.node){ n.x += (n.tx-n.x)*0.22; n.y += (n.ty-n.y)*0.22; } });
     } else {
       // Op een smal scherm trekt de zwaartekracht vooral horizontaal, zodat de graaf hoog wordt.
@@ -282,16 +316,15 @@
         const a = nodes[i];
         for(let j=i+1;j<nodes.length;j++){
           const b = nodes[j];
-          if(a.mock !== b.mock) continue;
           let dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy) || 0.1;
-          let f = (mode==='familie' ? 110/d : 1500/(d*d)) * alpha;
-          const min = a.r + b.r + (mode==='familie' ? 18 : 14);
+          let f = 1500/(d*d) * alpha;
+          const min = a.r + b.r + 14;
           if(d < min) f += (min-d) * 0.08;
           f = Math.min(f, 12);
           dx /= d; dy /= d;
           a.vx -= dx*f; a.vy -= dy*f; b.vx += dx*f; b.vy += dy*f;
         }
-        const g = mode==='familie' ? 0.016 : 0.002;
+        const g = 0.002;
         a.vx -= a.x * g / aspect * alpha;
         a.vy -= a.y * g * aspect * alpha;
       }
@@ -304,18 +337,8 @@
         n.vx *= 0.65; n.vy *= 0.65;
         if(n !== drag.node && !n.fixed){ n.x += n.vx; n.y += n.vy; }
       });
-      stackMocktails();
     }
     alpha *= 0.985;
-  }
-
-  // Houdt de alcoholvrije graaf als geheel onder de andere.
-  function stackMocktails(){
-    const mocks = nodes.filter(n=>n.mock);
-    if(!mocks.length || drag.node) return;
-    const floor = Math.max(...nodes.filter(n=>!n.mock).map(n=>n.y));
-    const shift = floor + 150 - Math.min(...mocks.map(n=>n.y));
-    mocks.forEach(n=> n.y += shift);
   }
 
   function tick(){
@@ -540,6 +563,8 @@
       drag.node = drag.hit;
       drag.node.x = (p.x-cam.x)/cam.k;
       drag.node.y = (p.y-cam.y)/cam.k;
+      // In de familiegraaf blijft een versleepte knoop liggen waar je hem neerzet.
+      if(mode==='familie'){ drag.node.tx = drag.node.x; drag.node.ty = drag.node.y; place(); }
       wake(0.3);
     } else {
       cam.x += p.x-old.x; cam.y += p.y-old.y;
@@ -586,15 +611,25 @@
     wake(mode==='boom' ? 0.6 : 0.8);
   }
 
-  let started = false;
+  let started = false, opening = false;
+  // Eerst de melding laten verschijnen, dan pas rekenen.
+  function open(){
+    if(started){ start(); return; }
+    if(opening) return;
+    opening = true;
+    note.textContent = 'De graaf wordt getekend…';
+    requestAnimationFrame(()=> setTimeout(start, 0));
+  }
   function start(){
     if(!started){
       started = true;
       family = buildFamily();
+      // Koos je intussen al een andere weergave, dan is die al opgebouwd.
+      if(mode !== 'familie'){ rebuild(); return; }
       buildWeb();
       // Een stuk vooruitrekenen zodat de graaf meteen leesbaar verschijnt.
       alpha = 1;
-      for(let i=0;i<220;i++) step();
+      nodes.forEach(n=>{ n.x = n.tx; n.y = n.ty; });
       draw();
     }
     fit(1);
@@ -606,6 +641,6 @@
     document.querySelectorAll('#graafModes .chip').forEach(o=>o.classList.toggle('active', o===b));
     rebuild();
   });
-  document.querySelector('.drawer-link[data-view="graaf"]').addEventListener('click', start);
+  document.querySelector('.drawer-link[data-view="graaf"]').addEventListener('click', open);
   window.addEventListener('resize', ()=>{ if(started && box.clientWidth){ autoFit = true; wake(0.2); } });
 })();
