@@ -52,6 +52,11 @@
   const WEIGHT = { 'suiker':0.3, 'eiwit':0.25, 'spuitwater':0.2, 'water':0.1, 'saline':0.1, 'wijwater':0.1,
                    'limoensap':0.55, 'citroensap':0.55 };
 
+  // Alcoholvrije cocktails vormen een eigen graaf: ze krijgen geen lijnen naar de rest.
+  const isMocktail = c => (c.moments||[]).includes('Alcoholvrij');
+  const apart = (i, j)=> isMocktail(cocktails[i]) !== isMocktail(cocktails[j]);
+  let mockTitle = null;             // opschrift boven de alcoholvrije graaf
+
   function buildFamily(){
     const seen = {};
     const sets = cocktails.map(c=>{
@@ -79,7 +84,7 @@
     }
     const shared = (i, j)=> [...sets[i].keys()].filter(k=>sets[j].has(k));
     const best = i => cocktails.map((_, j)=>j)
-      .filter(j=> j!==i && shared(i,j).length)
+      .filter(j=> j!==i && !apart(i,j) && shared(i,j).length)
       .sort((a,b)=> sim[i][b]-sim[i][a]);
 
     // Elke cocktail krijgt lijnen naar zijn twee naaste verwanten, plus alle zeer sterke paren.
@@ -97,7 +102,7 @@
       pairs.forEach(([i,j])=> root[find(i)] = find(j));
       let top = null;
       for(let i=0;i<cocktails.length;i++) for(let j=i+1;j<cocktails.length;j++){
-        if(find(i)!==find(j) && (!top || sim[i][j]>top[2])) top = [i, j, sim[i][j]];
+        if(!apart(i,j) && find(i)!==find(j) && (!top || sim[i][j]>top[2])) top = [i, j, sim[i][j]];
       }
       if(!top) break;
       add(top[0], top[1]);
@@ -132,7 +137,7 @@
   function buildWeb(){
     nodes = []; edges = [];
     if(mode === 'familie'){
-      nodes = cocktails.map(cocktailNode);
+      nodes = cocktails.map((c, i)=> Object.assign(cocktailNode(c, i), { mock:isMocktail(c) }));
       edges = family.pairs.map(([i,j,s])=>({
         a:nodes[i], b:nodes[j], len: 55 + 70*(1-s), k: 0.04 + 0.2*s, w: 0.8 + 4*s
       }));
@@ -234,6 +239,12 @@
       g.__node = n;
       nodeLayer.appendChild(g);
     });
+    mockTitle = null;
+    if(nodes.some(n=>n.mock)){
+      mockTitle = make('text', { class:'g-title' });
+      mockTitle.textContent = 'Alcoholvrij';
+      nodeLayer.appendChild(mockTitle);
+    }
     highlight();
     place();
   }
@@ -253,6 +264,11 @@
       n.el.setAttribute('transform', `translate(${n.x},${n.y})`);
       saved.set((mode==='boom'?'t':'')+n.id, { x:n.x, y:n.y });
     });
+    if(mockTitle){
+      const mocks = nodes.filter(n=>n.mock);
+      mockTitle.setAttribute('x', mocks.reduce((sum,n)=>sum+n.x, 0) / mocks.length);
+      mockTitle.setAttribute('y', Math.min(...mocks.map(n=>n.y)) - R - 20);
+    }
   }
 
   /* ---------- Krachtsimulatie ---------- */
@@ -266,6 +282,7 @@
         const a = nodes[i];
         for(let j=i+1;j<nodes.length;j++){
           const b = nodes[j];
+          if(a.mock !== b.mock) continue;
           let dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy) || 0.1;
           let f = (mode==='familie' ? 110/d : 1500/(d*d)) * alpha;
           const min = a.r + b.r + (mode==='familie' ? 18 : 14);
@@ -287,8 +304,18 @@
         n.vx *= 0.65; n.vy *= 0.65;
         if(n !== drag.node && !n.fixed){ n.x += n.vx; n.y += n.vy; }
       });
+      stackMocktails();
     }
     alpha *= 0.985;
+  }
+
+  // Houdt de alcoholvrije graaf als geheel onder de andere.
+  function stackMocktails(){
+    const mocks = nodes.filter(n=>n.mock);
+    if(!mocks.length || drag.node) return;
+    const floor = Math.max(...nodes.filter(n=>!n.mock).map(n=>n.y));
+    const shift = floor + 150 - Math.min(...mocks.map(n=>n.y));
+    mocks.forEach(n=> n.y += shift);
   }
 
   function tick(){
@@ -436,8 +463,7 @@
       </div>
       <p>${escapeHtml(c.desc)}</p>
       <div class="g-ings">${c.specs.map(s=>`${escapeHtml(formatAmount(s.a))} ${escapeHtml(s.i)}`.trim()).join(' · ')}</div>
-      <div class="g-sub">Familie van</div>
-      <div class="g-rels">${related}</div>`;
+      ${related ? `<div class="g-sub">Familie van</div><div class="g-rels">${related}</div>` : ''}`;
     info.hidden = false;
     info.scrollTop = 0;
     info.querySelector('.g-close').onclick = ()=> select(null);

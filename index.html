@@ -629,6 +629,8 @@
   }
   .g-edge{fill:none; stroke:var(--brass); stroke-opacity:0.45; stroke-linecap:round;}
   .g-node{cursor:pointer; outline:none;}
+  .g-title{fill:var(--brass-bright); text-anchor:middle; font-family:'Fraunces', serif; font-weight:700; font-size:calc(var(--lab) * 1.35); pointer-events:none;}
+  #graafSvg.dimming .g-title{opacity:0.3;}
   .g-node circle{fill:var(--parchment); stroke:var(--brass); stroke-width:2;}
   .g-node text{
     fill:var(--parchment); text-anchor:middle; font-size:11px;
@@ -1683,6 +1685,6 @@ loadData();
 renderDrankkast();
 renderPhotos();
 </script>
-<script src="graaf.js?v=3"></script>
+<script src="graaf.js?v=4"></script>
 </body>
 </html>
