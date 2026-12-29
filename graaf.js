@@ -207,6 +207,9 @@
       const g = make('g', { class:'g-node g-'+n.type + (n.open?' open':''), tabindex:0, role:'button', 'aria-label':n.label });
       if(n.type === 'cocktail'){
         const c = cocktails[n.i];
+        // Rand in de kleur van het label op het kaartje.
+        if(c.favorite) g.classList.add('g-fav');
+        if(c.original) g.classList.add('g-orig');
         g.appendChild(make('circle', { r:R }));
         const icon = make('g', { transform:'translate(-18,-18)' });
         icon.innerHTML = glassIconSVG(c.glass, c.color||'#cccccc', c.foam, c.float, c.crema);

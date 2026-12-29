@@ -639,6 +639,10 @@
   #graafSvg.far .g-cocktail text:not(.side){display:none;}
   #graafSvg .g-cocktail.on text:not(.side){display:inline; font-size:var(--lab); font-weight:600;}
   .g-node.sel circle, .g-node:focus-visible circle, .g-node:focus-visible rect{stroke:var(--brass-bright); stroke-width:4;}
+  /* Zelfde kleuren als de labels 'favoriet' (geel) en 'Original Creation' (rood). */
+  .g-node.g-fav circle{stroke:#f5cc00; stroke-width:4.5;}
+  .g-node.g-orig circle{stroke:#d32f25; stroke-width:4.5;}
+  .g-node.g-fav.sel circle, .g-node.g-orig.sel circle{stroke-width:7;}
   .g-hub circle{fill:var(--burgundy); stroke:var(--brass-bright);}
   .g-hub text, .g-branch text, .g-value text{stroke:none; font-weight:600; text-transform:capitalize;}
   .g-branch rect, .g-value rect{fill:var(--green-mid); stroke:var(--brass); stroke-width:1.5;}
@@ -1675,6 +1679,6 @@ loadData();
 renderDrankkast();
 renderPhotos();
 </script>
-<script src="graaf.js?v=2"></script>
+<script src="graaf.js?v=3"></script>
 </body>
 </html>
