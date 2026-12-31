@@ -117,6 +117,8 @@
     };
   }
 
+  window.canonIngredient = canon;   // ook gebruikt door spel.js
+
   /* ---------- De filters als groepen ---------- */
   const GROUPS = {
     drank:     { label:'Type Drank', values:()=>CATS.slice(1),    has:c=>c.categories },
